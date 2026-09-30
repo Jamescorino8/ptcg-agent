@@ -1,0 +1,6 @@
+.venv/
+data/
+*.tar.gz
+__pycache__/
+.ipynb_checkpoints/
+*.pt
