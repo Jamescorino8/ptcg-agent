@@ -4,3 +4,6 @@ data/
 __pycache__/
 .ipynb_checkpoints/
 *.pt
+agent/cg/
+.idea/
+.DS_Store

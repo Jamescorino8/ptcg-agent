@@ -17,7 +17,28 @@ Kaggle CLI: create an API token in Kaggle settings and save it to `~/.kaggle/kag
 ```bash
 kaggle competitions download -c the-pokemon-company-ptcg-ai-battle-challenge-playground -p data/
 ```
- 
+
+The simulator (`agent/cg/`) is not in this repo: its license doesn't allow posting it publicly. After downloading and unzipping the competition data, copy it from the sample submission:
+
+```bash
+cp -r data/sample_submission/sample_submission/sample_submission/cg agent/cg
+```
+
+## Build and submit
+
+```bash
+bash build.sh   # creates submission.tar.gz from agent/
+```
+
+Upload `submission.tar.gz` on the competition's Submit page. Limit is 5 submissions a day, and only the latest 2 count.
+
+## Status
+
+- [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck (leaderboard score ~600)
+- [ ] Rules-based MAIN-phase priorities
+- [ ] Local win-rate evaluation script (`train/`)
+- [ ] More rules: Energy targets, attack choice, deck searches
+
 ## Structure
  
 ```
