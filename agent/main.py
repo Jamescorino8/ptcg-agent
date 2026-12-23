@@ -1,11 +1,12 @@
 import os
 import random
 
-from cg.api import Observation, to_observation_class
+from cg.api import Observation, to_observation_class, SelectType, OptionType
+
 
 def read_deck_csv() -> list[int]:
     """Read deck.csv.
-    
+
     Returns:
         list[int]: A list of card IDs in the deck.
     """
@@ -19,12 +20,27 @@ def read_deck_csv() -> list[int]:
         deck.append(int(csv[i]))
     return deck
 
+
+# Main-turn move order: develop the board first (evolve, attach Energy,
+# play cards, use Abilities), then attack, which ends the turn.
+# Retreat is last so the agent never retreats instead of attacking or ending.
+MOVE_PRIORITY = [
+    OptionType.EVOLVE,
+    OptionType.ATTACH,
+    OptionType.PLAY,
+    OptionType.ABILITY,
+    OptionType.ATTACK,
+    OptionType.END,
+    OptionType.RETREAT,
+]
+
+
 def agent(obs_dict: dict) -> list[int]:
     """Implement Your Pokémon Trading Card Game Agent.
 
     Each element in the returned list must be >= 0 and < len(obs.select.option).
     The list length must be between obs.select.minCount and obs.select.maxCount (inclusive), with no duplicate elements.
-    
+
     Returns:
         list[int]: A list of option index.
     """
@@ -34,5 +50,13 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck is a list of 60 card IDs.
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
-    
+
+    # Main turn: pick the first available option, in MOVE_PRIORITY order.
+    # If none match (e.g. only DISCARD is offered), fall through to random.
+    if obs.select.type == SelectType.MAIN:
+        for move_type in MOVE_PRIORITY:
+            for i, option in enumerate(obs.select.option):
+                if option.type == move_type:
+                    return [i]
+
     return random.sample(list(range(len(obs.select.option))), obs.select.maxCount)  # select randomly

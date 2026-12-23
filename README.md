@@ -32,18 +32,36 @@ bash build.sh   # creates submission.tar.gz from agent/
 
 Upload `submission.tar.gz` on the competition's Submit page. Limit is 5 submissions a day, and only the latest 2 count.
 
+## Evaluate locally
+
+```bash
+python train/evaluate.py              # 1,000 games vs the random agent (~10 s)
+python train/evaluate.py 20           # quick check
+python train/evaluate.py --baseline   # random vs random, should be ~50%
+```
+
+The tested agent (`agent/main.py`) and the frozen random agent (`train/random_agent.py`) swap seats every game. The simulator has its own randomness, so results vary by about ±2.5 points at 1,000 games.
+
 ## Status
 
-- [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck (leaderboard score ~600)
-- [ ] Rules-based MAIN-phase priorities
-- [ ] Local win-rate evaluation script (`train/`)
+Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
+
+| Version | Change | Win rate vs random (1,000 games) |
+|---|---|---|
+| v0 | Kaggle's sample random agent | 49.8% |
+| v1 | Main-turn move priority: Evolve > Attach > Play > Ability > Attack > End > Retreat | 77.3% |
+
+- [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
+- [x] Rules-based main-turn move priorities
+- [x] Local win-rate evaluation script (`train/evaluate.py`)
 - [ ] More rules: Energy targets, attack choice, deck searches
 
 ## Structure
  
 ```
-agent/    submission files (main.py, deck.csv)
-train/    training and self-play code (not submitted)
-data/     competition data (gitignored)
-build.sh  builds submission.tar.gz
+agent/       submission files (main.py, deck.csv; cg/ simulator is gitignored)
+train/       local evaluation: evaluate.py, random_agent.py (not submitted)
+data/        competition data (gitignored)
+build.sh     builds submission.tar.gz
+RESULTS.md   results log for every tested change
 ```
