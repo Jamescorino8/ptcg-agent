@@ -50,11 +50,14 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 |---|---|---|
 | v0 | Kaggle's sample random agent | 49.8% |
 | v1 | Main-turn move priority: Evolve > Attach > Play > Ability > Attack > End > Retreat | 77.3% |
+| v2 | When attacking, use the last attack listed | 91.0% |
+| v3 | Use Hammer-lanche when available, otherwise the last attack listed | 90.7% (and 55.4% vs v2 over 4,000 games) |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities
 - [x] Local win-rate evaluation script (`train/evaluate.py`)
-- [ ] More rules: Energy targets, attack choice, deck searches
+- [x] Attack choice
+- [ ] More rules: Energy targets, deck searches
 
 ## Structure
  

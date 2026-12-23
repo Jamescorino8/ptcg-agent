@@ -51,8 +51,11 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
 
+    HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on average
+
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
-    # Attack: take the last one listed, usually the stronger. Others: take the first.
+    # Attack: use Hammer-lanche if offered, otherwise the last attack listed.
+    # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
         for move_type in MOVE_PRIORITY:
@@ -62,6 +65,9 @@ def agent(obs_dict: dict) -> list[int]:
                     matches.append(i)
             if matches:
                 if move_type == OptionType.ATTACK:
+                    for i in matches:
+                        if obs.select.option[i].attackId == HAMMER_LANCHE:
+                            return [i]
                     return [matches[-1]]
                 return [matches[0]]
 
