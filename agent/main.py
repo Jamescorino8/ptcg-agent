@@ -1,7 +1,7 @@
 import os
 import random
 
-from cg.api import Observation, to_observation_class, SelectType, OptionType
+from cg.api import Observation, to_observation_class, SelectType, OptionType, SelectContext
 
 
 def read_deck_csv() -> list[int]:
@@ -52,6 +52,12 @@ def agent(obs_dict: dict) -> list[int]:
         return read_deck_csv()
 
     HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on average
+
+    # Going first wins more often with this deck, so always say yes.
+    if obs.select.context == SelectContext.IS_FIRST:
+        for i, option in enumerate(obs.select.option):
+            if option.type == OptionType.YES:
+                return [i]
 
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered, otherwise the last attack listed.

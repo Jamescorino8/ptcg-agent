@@ -5,10 +5,11 @@ setup is noted in the row.
 
 | Date         | Version | Change                                                                                                                                 | Opponent | Games | Win rate | Kept? | Kaggle rating                                                                                                                              | Commit  |
 |--------------|---------|----------------------------------------------------------------------------------------------------------------------------------------|----------|-------|----------|-------|--------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| Dec 22, 2026 | v0      | Kaggle's sample random agent                                                                                                           | itself   | 1,000 | 49.8%    | Yes   | 600 (starting); 373.5 on Dec 23, 2026, 12:27 AM ET (still settling); 139.4 on Dec 23, 2026, 1:20 AM ET; -44.2 on Dec 23, 2026, 10:03 AM ET | ce1837c |
-| Dec 23, 2026 | v1      | Main turn: take the first available move in the order Evolve > Attach > Play > Ability > Attack > End > Retreat (other choices random) | random   | 1,000 | 77.3%    | Yes   | 302.3 on Dec 23, 2026, 11:35 AM ET (still settling) | f58f465 |
-| Dec 23, 2026 | v2      | When attacking, take the last attack listed instead of the first (move order same as v1) | random   | 1,000 | 91.0%    | Yes   | TBD | a31a640 |
-| Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | TBD | TBD |
+| Dec 22, 2026 | v0      | Kaggle's sample random agent                                                                                                           | itself   | 1,000 | 49.8%    | Yes   | 600 (starting); 373.5 on Dec 23, 2026, 12:27 AM ET (still settling); 139.4 on Dec 23, 2026, 1:20 AM ET; -44.2 on Dec 23, 2026, 10:03 AM ET; -52.4 on Dec 23, 2026, 12:05 PM ET | ce1837c |
+| Dec 23, 2026 | v1      | Main turn: take the first available move in the order Evolve > Attach > Play > Ability > Attack > End > Retreat (other choices random) | random   | 1,000 | 77.3%    | Yes   | 302.3 on Dec 23, 2026, 11:35 AM ET (still settling); 251.4 on Dec 23, 2026, 12:05 PM ET | f58f465 |
+| Dec 23, 2026 | v2      | When attacking, take the last attack listed instead of the first (move order same as v1) | random   | 1,000 | 91.0%    | Yes   | 277.8 on Dec 23, 2026, 12:05 PM ET (28 min after upload, still settling) | a31a640 |
+| Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | 600 (starting) on Dec 23, 2026, 12:05 PM ET | 4d827a3 |
+| Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | TBD | TBD |
 
 ## Surprises
 
@@ -22,6 +23,9 @@ setup is noted in the row.
   4,000 games against v2). With `==` it won 55.4%.
 - v3 scores about the same as v2 against random (90.7% vs 91.0%) but beats v2 head to head. A weak opponent can hide an
   improvement.
+- v4 had a third silent bug: comparing the whole option to `OptionType.YES` instead of `option.type`. The agent still
+  answered at random and tied v3 (50.3% over 4,000 games). Fixed, it won 58.9%.
+- Going first matters a lot with this deck: in a 3,000-game test against v3, always going second won only 39.7%.
 
 ## What I learned
 
@@ -42,12 +46,12 @@ setup is noted in the row.
 
 - **Kaggle provided:** the simulator (`agent/cg/`), the starter random agent (originally `agent/main.py`), and the
   sample Mega Abomasnow ex Water deck (`agent/deck.csv`).
-- **I wrote:** the first README, the start of v1 (the `MOVE_PRIORITY` list and the main-turn check), and the v2 and v3 attack
-  code.
+- **I wrote:** the first README, the start of v1 (the `MOVE_PRIORITY` list and the main-turn check), the v2 and v3 attack
+  code, and the v4 go-first rule.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v3 strategy ideas, code outlines, hints and debugging for v2 and v3, the v3 vs v2
-  test, code review, code comments, README updates, and this file.
+  `train/random_agent.py`), the v1 to v4 strategy ideas, code outlines, hints and debugging for v2 to v4, the version vs
+  version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
 
-_None saved yet._
+- Dec 23, 2026, 12:05 PM ET: Kaggle submissions page with v0 to v3 ratings (`Screenshot_2026-12-23_at_12.05.08PM.png`)

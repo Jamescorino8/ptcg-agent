@@ -1,24 +1,29 @@
 # ptcg-agent
- 
-AI agent for the [Pokémon TCG AI Battle Challenge Playground](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground) on Kaggle.
- 
-Each turn the agent receives an observation (`logs`, `current`, `select`) and returns the indices of the options it picks. Simulator docs: https://matsuoinstitute.github.io/cabt/
- 
+
+AI agent for
+the [Pokémon TCG AI Battle Challenge Playground](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground)
+on Kaggle.
+
+Each turn the agent receives an observation (`logs`, `current`, `select`) and returns the indices of the options it
+picks. Simulator docs: https://matsuoinstitute.github.io/cabt/
+
 ## Setup
- 
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
- 
-Kaggle CLI: create an API token in Kaggle settings and save it to `~/.kaggle/kaggle.json`. Join the competition and accept the rules first.
- 
+
+Kaggle CLI: create an API token in Kaggle settings and save it to `~/.kaggle/kaggle.json`. Join the competition and
+accept the rules first.
+
 ```bash
 kaggle competitions download -c the-pokemon-company-ptcg-ai-battle-challenge-playground -p data/
 ```
 
-The simulator (`agent/cg/`) is not in this repo: its license doesn't allow posting it publicly. After downloading and unzipping the competition data, copy it from the sample submission:
+The simulator (`agent/cg/`) is not in this repo: its license doesn't allow posting it publicly. After downloading and
+unzipping the competition data, copy it from the sample submission:
 
 ```bash
 cp -r data/sample_submission/sample_submission/sample_submission/cg agent/cg
@@ -40,18 +45,20 @@ python train/evaluate.py 20           # quick check
 python train/evaluate.py --baseline   # random vs random, should be ~50%
 ```
 
-The tested agent (`agent/main.py`) and the frozen random agent (`train/random_agent.py`) swap seats every game. The simulator has its own randomness, so results vary by about ±2.5 points at 1,000 games.
+The tested agent (`agent/main.py`) and the frozen random agent (`train/random_agent.py`) swap seats every game. The
+simulator has its own randomness, so results vary by about ±2.5 points at 1,000 games.
 
 ## Status
 
 Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 
-| Version | Change | Win rate vs random (1,000 games) |
-|---|---|---|
-| v0 | Kaggle's sample random agent | 49.8% |
-| v1 | Main-turn move priority: Evolve > Attach > Play > Ability > Attack > End > Retreat | 77.3% |
-| v2 | When attacking, use the last attack listed | 91.0% |
-| v3 | Use Hammer-lanche when available, otherwise the last attack listed | 90.7% (and 55.4% vs v2 over 4,000 games) |
+| Version | Change                                                                             | Win rate vs random (1,000 games)         |
+|---------|------------------------------------------------------------------------------------|------------------------------------------|
+| v0      | Kaggle's sample random agent                                                       | 49.8%                                    |
+| v1      | Main-turn move priority: Evolve > Attach > Play > Ability > Attack > End > Retreat | 77.3%                                    |
+| v2      | When attacking, use the last attack listed                                         | 91.0%                                    |
+| v3      | Use Hammer-lanche when available, otherwise the last attack listed                 | 90.7% (and 55.4% vs v2 over 4,000 games) |
+| v4      | Always choose to go first                                                          | 93.0% (and 58.9% vs v3 over 4,000 games) |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities
@@ -60,7 +67,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 - [ ] More rules: Energy targets, deck searches
 
 ## Structure
- 
+
 ```
 agent/       submission files (main.py, deck.csv; cg/ simulator is gitignored)
 train/       local evaluation: evaluate.py, random_agent.py (not submitted)
