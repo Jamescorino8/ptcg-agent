@@ -51,12 +51,18 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
 
-    # Main turn: pick the first available option, in MOVE_PRIORITY order.
+    # Main turn: find the first move type in MOVE_PRIORITY that is available.
+    # Attack: take the last one listed, usually the stronger. Others: take the first.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
         for move_type in MOVE_PRIORITY:
+            matches = []
             for i, option in enumerate(obs.select.option):
                 if option.type == move_type:
-                    return [i]
+                    matches.append(i)
+            if matches:
+                if move_type == OptionType.ATTACK:
+                    return [matches[-1]]
+                return [matches[0]]
 
     return random.sample(list(range(len(obs.select.option))), obs.select.maxCount)  # select randomly
