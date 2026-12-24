@@ -51,12 +51,28 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
 
+    # Attack and card IDs, from cg/api.py (all_attack, all_card_data)
     HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on average
+    CRUSTLE = 345
+    KYOGRE = 721
+    MEGA_ABOMASNOW = 723
+
+    me = obs.current.players[obs.current.yourIndex]
+    opponent = obs.current.players[1 - obs.current.yourIndex]
+
+    # Crustle takes no damage from Pokémon ex, so use Kyogre against it instead:
+    # power it up, bring it in after a knockout, and never attack with Mega Abomasnow.
+    facing_crustle = any(p and p.id == CRUSTLE for p in opponent.active)
 
     # Going first wins more often with this deck, so always say yes.
     if obs.select.context == SelectContext.IS_FIRST:
         for i, option in enumerate(obs.select.option):
             if option.type == OptionType.YES:
+                return [i]
+
+    if facing_crustle and obs.select.context == SelectContext.TO_ACTIVE:
+        for i, option in enumerate(obs.select.option):
+            if me.bench[option.index].id == KYOGRE:
                 return [i]
 
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
@@ -73,13 +89,19 @@ def agent(obs_dict: dict) -> list[int]:
                     matches.append(i)
             if matches:
                 if move_type == OptionType.ATTACH:
-                    me = obs.current.players[obs.current.yourIndex]
+                    if facing_crustle and me.active[0].id != KYOGRE:
+                        for i in matches:
+                            option = obs.select.option[i]
+                            if option.inPlayArea == AreaType.BENCH and me.bench[option.inPlayIndex].id == KYOGRE:
+                                return [i]
                     if len(me.active[0].energies) >= 3:
                         for i in matches:
                             if obs.select.option[i].inPlayArea == AreaType.BENCH:
                                 return [i]
                 if move_type == OptionType.ATTACK:
-                    cards_left = obs.current.players[obs.current.yourIndex].deckCount
+                    if facing_crustle and me.active[0].id == MEGA_ABOMASNOW:
+                        continue
+                    cards_left = me.deckCount
                     for i in matches:
                         if obs.select.option[i].attackId == HAMMER_LANCHE and cards_left > 6:
                             return [i]

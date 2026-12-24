@@ -12,7 +12,8 @@ setup is noted in the row.
 | Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET; 296.4 on Dec 24, 2026, 10:16 AM ET (18h after upload) | 323d213 |
 | Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload) | 0ac3675 |
 | Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling) | 0283216 |
-| Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | TBD |
+| Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | 49e1d5b |
+| Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -103,6 +104,19 @@ setup is noted in the row.
 - **What I learned:** Fixing something that looks wrong doesn't always win more games. Early tests made this look like a
   bigger gain than it was, so I should confirm with new games before getting excited.
 
+**v7 to v8 (Dec 24, 2026)**
+
+- **What we noticed:** Two v6 losses on Kaggle ended with my deck empty and Crustle in front of me. Crustle takes no damage
+  from Pokémon ex, so Mega Abomasnow ex was attacking a wall: 990 attacks for 0 damage in a test.
+- **What we tried:** Use Kyogre, which isn't an ex. Power it up, bring it in after a knockout, and stop attacking Crustle
+  with Mega Abomasnow ex. We built it in four small parts and tested each one.
+- **What went wrong:** Two familiar bugs. I compared a whole Pokémon to an ID (missing `.id`), and wrote
+  `and SelectContext.TO_ACTIVE` without saying what should equal it.
+- **What happened:** 40.8% to 58.8% against the Crustle practice deck, and about the same against everything else.
+- **What I learned:** My agent was following its rules perfectly, but the rules didn't know about Crustle. No amount of
+  playing against my own deck would have shown me that. Also, the simple version won: retreating to Kyogre sounded
+  important but didn't help at all.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -117,9 +131,10 @@ setup is noted in the row.
 - **I wrote:** the first README, the start of v1 (the `MOVE_PRIORITY` list and the main-turn check), the v2 and v3 attack
   code, the v4 go-first rule, the v5
   deck edit, the v6 deck-count rule (including choosing 6),
-  and the v7 bench Energy rule. I also reviewed the Kaggle losses that led to v5.
+  the v7 bench Energy rule,
+  and the v8 Crustle rules. I also reviewed the Kaggle losses that led to v5 through v8.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v7 strategy ideas, code outlines, hints and debugging for v2 to v4 and v7, the version vs
+  `train/random_agent.py`), the v1 to v8 strategy ideas, code outlines, hints and debugging for v2 to v4, v7 and v8, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
