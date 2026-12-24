@@ -9,11 +9,12 @@ setup is noted in the row.
 | Dec 23, 2026 | v1      | Main turn: take the first available move in the order Evolve > Attach > Play > Ability > Attack > End > Retreat (other choices random) | random   | 1,000 | 77.3%    | Yes   | 302.3 on Dec 23, 2026, 11:35 AM ET (still settling); 251.4 on Dec 23, 2026, 12:05 PM ET | f58f465 |
 | Dec 23, 2026 | v2      | When attacking, take the last attack listed instead of the first (move order same as v1) | random   | 1,000 | 91.0%    | Yes   | 277.8 on Dec 23, 2026, 12:05 PM ET (28 min after upload, still settling); 252.5 on Dec 23, 2026, 12:27 PM ET; 213.7 on Dec 23, 2026, 7:11 PM ET (no longer active) | a31a640 |
 | Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | 600 (starting) on Dec 23, 2026, 12:05 PM ET; 252.1 on Dec 23, 2026, 12:27 PM ET (31 min after upload, still settling); 202.2 on Dec 23, 2026, 7:11 PM ET (7h after upload); 209.6 on Dec 24, 2026, 10:16 AM ET (no longer active) | 4d827a3 |
-| Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET; 296.4 on Dec 24, 2026, 10:16 AM ET (18h after upload) | 323d213 |
-| Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload) | 0ac3675 |
-| Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling) | 0283216 |
+| Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET; 296.4 on Dec 24, 2026, 10:16 AM ET (18h after upload); 291.5 on Dec 24, 2026, 3:43 PM ET (no longer active) | 323d213 |
+| Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload); 387.2 on Dec 24, 2026, 3:43 PM ET (no longer active) | 0ac3675 |
+| Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling); 281.0 on Dec 24, 2026, 3:43 PM ET (5h after upload) | 0283216 |
 | Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | 49e1d5b |
-| Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | TBD | TBD |
+| Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | 380.2 on Dec 24, 2026, 3:43 PM ET (4h after upload, still settling) | a3ae18a |
+| Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -35,6 +36,11 @@ setup is noted in the row.
 - Crustle takes no damage from Pokémon ex, so Mega Abomasnow ex can't hurt it. In a 400-game test, my agent attacked it with
   Mega Abomasnow ex 990 times for 0 damage, using Hammer-lanche (which discards 6 of my own cards) for 899 of them. Crustle
   was the opponent's active Pokémon in 3 of my last 8 Kaggle losses.
+- I went through v8's last 10 or so Kaggle games on Dec 24 and won 4 of 10. No opponent used Crustle, so the v8 rule may
+  not come up often. I saw Metang, Genesect ex, Mega Excadrill ex, Raging Bolt ex, Mega Lucario ex, and my own deck's
+  Pokémon.
+- Snover and Mega Abomasnow ex are weak to Metal, so Metal decks do double damage to them. Metal is v8's worst practice
+  matchup: 41.5% over 5,000 games, against 67.3% for Mega Lucario ex.
 
 ## What I learned
 
@@ -117,12 +123,27 @@ setup is noted in the row.
   playing against my own deck would have shown me that. Also, the simple version won: retreating to Kyogre sounded
   important but didn't help at all.
 
+**v8 to v9 (Dec 24, 2026)**
+
+- **What we noticed:** I listed what my last 10 or so Kaggle opponents were using. Several were Metal decks, and my main
+  Pokémon are weak to Metal. None used Crustle, which I had just spent v8 on.
+- **What we tried:** Using Kyogre against Metal made things worse. A general rule helped in every matchup we tested: after
+  a knockout, bring in the Pokémon with the most Energy instead of a random one.
+- **What went wrong:** I mixed up the variable for which Pokémon was best with the one for how good it was. First it kept
+  picking the last Pokémon on my bench, then it crashed because I returned the score instead of the position.
+- **What happened:** 52.2% against v8, and 2 to 3 points better against Metal and Mega Lucario ex.
+- **What I learned:** Look at which decks I actually play against, not just the ones that beat me. Losses made Crustle look
+  more common than it is. I also learned a pattern I'll reuse: keep the best one so far, and replace it when something
+  beats it.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
   but only Kaggle shows whether a change works against different decks.
 - Most ideas don't work, even ones that sound obvious. Testing them first saved me from writing code for nothing.
 - Small samples lie. The same agent won 83 of 100 games in one run and about 90% over 1,000.
+- Kaggle ratings are noisy too. v5 and v6 play almost the same and tied locally, but v5 stopped at 387.2 and v6 was at 281.0
+  after 5 hours. A gap of 100 points isn't proof that one version is better.
 
 ## Credits
 
@@ -132,9 +153,10 @@ setup is noted in the row.
   code, the v4 go-first rule, the v5
   deck edit, the v6 deck-count rule (including choosing 6),
   the v7 bench Energy rule,
-  and the v8 Crustle rules. I also reviewed the Kaggle losses that led to v5 through v8.
+  the v8 Crustle rules, and the v9 replacement rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  led to v9.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v8 strategy ideas, code outlines, hints and debugging for v2 to v4, v7 and v8, the practice decks, the version vs
+  `train/random_agent.py`), the v1 to v9 strategy ideas, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -150,3 +172,4 @@ setup is noted in the row.
   john inan, Giuseppe Gelfusa (`Screenshot_2026-12-24_at_10.36.31AM.png`, `10.36.40AM`, `10.36.47AM`, `10.36.53AM`)
 - Dec 24, 2026, 10:52 AM ET: four v6 losses: idk and jesmidd (no Pokémon left), Sahil Gupta and AByT3s (empty deck against
   Crustle) (`Screenshot_2026-12-24_at_10.51.56AM.png`, `10.52.03AM`, `10.52.10AM`, `10.52.21AM`)
+- Dec 24, 2026, 3:43 PM ET: v2 to v8 ratings, v8 at 380.2 and v6 at 281.0 (`Screenshot_2026-12-24_at_3.42.58PM.png`)

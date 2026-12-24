@@ -63,6 +63,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 | v6      | Only use Hammer-lanche with more than 6 cards left in the deck                     | 95.8% (and 50.0% vs v5 over 6,000 games)           |
 | v7      | Send Energy to the bench once the active Pokémon has 3                             | 95.5% (and 50.8% vs v6 over 6,000 games)           |
 | v8      | Beat Crustle with Kyogre, since Mega Abomasnow can't damage it                     | 95.4% (and 58.8% vs a Crustle deck, up from 40.8%) |
+| v9      | After a knockout, bring in the Pokémon with the most Energy                        | 95.2% (and 52.2% vs v8 over 5,000 games)           |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities

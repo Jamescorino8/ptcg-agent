@@ -75,6 +75,19 @@ def agent(obs_dict: dict) -> list[int]:
             if me.bench[option.index].id == KYOGRE:
                 return [i]
 
+    # After a knockout, bring in the Pokémon with the most Energy (3 is enough to attack).
+    # HP breaks ties.
+    if obs.select.context == SelectContext.TO_ACTIVE:
+        best = 0
+        best_score = -1
+        for i, option in enumerate(obs.select.option):
+            pokemon = me.bench[option.index]
+            score = min(len(pokemon.energies), 3) * 1000 + pokemon.hp
+            if score > best_score:
+                best = i
+                best_score = score
+        return [best]
+
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
     # (it discards 6), otherwise the last attack listed.
