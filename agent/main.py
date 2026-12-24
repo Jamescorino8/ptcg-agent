@@ -1,7 +1,7 @@
 import os
 import random
 
-from cg.api import Observation, to_observation_class, SelectType, OptionType, SelectContext
+from cg.api import Observation, to_observation_class, SelectType, OptionType, SelectContext, AreaType
 
 
 def read_deck_csv() -> list[int]:
@@ -62,6 +62,7 @@ def agent(obs_dict: dict) -> list[int]:
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
     # (it discards 6), otherwise the last attack listed.
+    # Attach: once the active Pokémon has 3+ Energy, attach to the bench instead.
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
@@ -71,6 +72,12 @@ def agent(obs_dict: dict) -> list[int]:
                 if option.type == move_type:
                     matches.append(i)
             if matches:
+                if move_type == OptionType.ATTACH:
+                    me = obs.current.players[obs.current.yourIndex]
+                    if len(me.active[0].energies) >= 3:
+                        for i in matches:
+                            if obs.select.option[i].inPlayArea == AreaType.BENCH:
+                                return [i]
                 if move_type == OptionType.ATTACK:
                     cards_left = obs.current.players[obs.current.yourIndex].deckCount
                     for i in matches:

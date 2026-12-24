@@ -11,7 +11,8 @@ setup is noted in the row.
 | Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | 600 (starting) on Dec 23, 2026, 12:05 PM ET; 252.1 on Dec 23, 2026, 12:27 PM ET (31 min after upload, still settling); 202.2 on Dec 23, 2026, 7:11 PM ET (7h after upload); 209.6 on Dec 24, 2026, 10:16 AM ET (no longer active) | 4d827a3 |
 | Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET; 296.4 on Dec 24, 2026, 10:16 AM ET (18h after upload) | 323d213 |
 | Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload) | 0ac3675 |
-| Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | TBD | TBD |
+| Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling) | 0283216 |
+| Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | TBD |
 
 ## Surprises
 
@@ -30,6 +31,9 @@ setup is noted in the row.
 - Going first matters a lot with this deck: in a 3,000-game test against v3, always going second won only 39.7%.
 - I looked at the end of six v4 losses on Kaggle. In five, I ran out of Pokémon. In the sixth, I had 1 Prize card left to
   take but my deck was empty, probably because Hammer-lanche discards 6 cards each time.
+- Crustle takes no damage from Pokémon ex, so Mega Abomasnow ex can't hurt it. In a 400-game test, my agent attacked it with
+  Mega Abomasnow ex 990 times for 0 damage, using Hammer-lanche (which discards 6 of my own cards) for 899 of them. Crustle
+  was the opponent's active Pokémon in 3 of my last 8 Kaggle losses.
 
 ## What I learned
 
@@ -87,6 +91,18 @@ setup is noted in the row.
 - **What I learned:** A change can do its job without moving the win rate. Empty decks are rare when my agent plays itself,
   so this was a bet on real opponents. It was also my first version with no bugs on the first try.
 
+**v6 to v7 (Dec 24, 2026)**
+
+- **What we noticed:** In one Kaggle loss, my active Mega Abomasnow ex had 8 Energy and my bench had 1. No attack in my deck
+  needs more than 3.
+- **What we tried:** Once the active Pokémon has 3 Energy, send the rest to the bench. Lots of other ideas failed first:
+  Mega Kangaskhan ex and Night Stretcher both made the deck worse.
+- **What went wrong:** I typed `optionType` instead of `OptionType`, which crashed. I also forgot the `>= 3`, which wouldn't
+  have crashed at all. Python treats any number above 0 as true.
+- **What happened:** The rule fires every time it should, but it's close to a tie with v6.
+- **What I learned:** Fixing something that looks wrong doesn't always win more games. Early tests made this look like a
+  bigger gain than it was, so I should confirm with new games before getting excited.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -100,9 +116,10 @@ setup is noted in the row.
   sample Mega Abomasnow ex Water deck (`agent/deck.csv`).
 - **I wrote:** the first README, the start of v1 (the `MOVE_PRIORITY` list and the main-turn check), the v2 and v3 attack
   code, the v4 go-first rule, the v5
-  deck edit, and the v6 deck-count rule (including choosing 6). I also reviewed the Kaggle losses that led to v5.
+  deck edit, the v6 deck-count rule (including choosing 6),
+  and the v7 bench Energy rule. I also reviewed the Kaggle losses that led to v5.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v6 strategy ideas, code outlines, hints and debugging for v2 to v4, the version vs
+  `train/random_agent.py`), the v1 to v7 strategy ideas, code outlines, hints and debugging for v2 to v4 and v7, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -114,3 +131,7 @@ setup is noted in the row.
 - Dec 23, 2026, 11:00 to 11:01 PM ET: five more v4 losses: sarasibo, Wanchen Xu, 7N's Solo, Constantine Chenn, Pookimoonn
   (`Screenshot_2026-12-23_at_11.00.39PM.png`, `11.01.03PM`, `11.01.15PM`, `11.01.22PM`, `11.01.29PM`)
 - Dec 24, 2026, 10:16 AM ET: v0 to v5 ratings, v5 highest at 373.7 (`Screenshot_2026-12-24_at_10.16.31AM.png`)
+- Dec 24, 2026, 10:36 AM ET: four v5 losses, all with no Pokémon left: Impostor Professor Oak, Michael James Riambon,
+  john inan, Giuseppe Gelfusa (`Screenshot_2026-12-24_at_10.36.31AM.png`, `10.36.40AM`, `10.36.47AM`, `10.36.53AM`)
+- Dec 24, 2026, 10:52 AM ET: four v6 losses: idk and jesmidd (no Pokémon left), Sahil Gupta and AByT3s (empty deck against
+  Crustle) (`Screenshot_2026-12-24_at_10.51.56AM.png`, `10.52.03AM`, `10.52.10AM`, `10.52.21AM`)
