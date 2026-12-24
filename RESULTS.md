@@ -8,9 +8,10 @@ setup is noted in the row.
 | Dec 22, 2026 | v0      | Kaggle's sample random agent                                                                                                           | itself   | 1,000 | 49.8%    | Yes   | 600 (starting); 373.5 on Dec 23, 2026, 12:27 AM ET (still settling); 139.4 on Dec 23, 2026, 1:20 AM ET; -44.2 on Dec 23, 2026, 10:03 AM ET; -52.4 on Dec 23, 2026, 12:05 PM ET | ce1837c |
 | Dec 23, 2026 | v1      | Main turn: take the first available move in the order Evolve > Attach > Play > Ability > Attack > End > Retreat (other choices random) | random   | 1,000 | 77.3%    | Yes   | 302.3 on Dec 23, 2026, 11:35 AM ET (still settling); 251.4 on Dec 23, 2026, 12:05 PM ET | f58f465 |
 | Dec 23, 2026 | v2      | When attacking, take the last attack listed instead of the first (move order same as v1) | random   | 1,000 | 91.0%    | Yes   | 277.8 on Dec 23, 2026, 12:05 PM ET (28 min after upload, still settling); 252.5 on Dec 23, 2026, 12:27 PM ET; 213.7 on Dec 23, 2026, 7:11 PM ET (no longer active) | a31a640 |
-| Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | 600 (starting) on Dec 23, 2026, 12:05 PM ET; 252.1 on Dec 23, 2026, 12:27 PM ET (31 min after upload, still settling); 202.2 on Dec 23, 2026, 7:11 PM ET (7h after upload) | 4d827a3 |
-| Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET | 323d213 |
-| Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | TBD | TBD |
+| Dec 23, 2026 | v3      | When attacking, use Hammer-lanche if available, otherwise the last attack listed (same as v2). Setup change: also tested against v2, because random is too weak to show the difference | random; v2 | 1,000; 4,000 | 90.7%; 55.4% | Yes   | 600 (starting) on Dec 23, 2026, 12:05 PM ET; 252.1 on Dec 23, 2026, 12:27 PM ET (31 min after upload, still settling); 202.2 on Dec 23, 2026, 7:11 PM ET (7h after upload); 209.6 on Dec 24, 2026, 10:16 AM ET (no longer active) | 4d827a3 |
+| Dec 23, 2026 | v4      | Always choose to go first (v3 answered at random). Setup change: also tested against v3 | random; v3 | 1,000; 4,000 | 93.0%; 58.9% | Yes   | 360.8 on Dec 23, 2026, 7:11 PM ET (3h after upload, still settling); 328 on Dec 23, 2026, 10:59 PM ET; 296.4 on Dec 24, 2026, 10:16 AM ET (18h after upload) | 323d213 |
+| Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload) | 0ac3675 |
+| Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | TBD | TBD |
 
 ## Surprises
 
@@ -45,15 +46,63 @@ setup is noted in the row.
 - **What I learned:** Code that runs isn't always code that works. Testing over 1,000 games showed me the bug when there
   was no error message.
 
+**v2 to v3 (Dec 23, 2026)**
+
+- **What we noticed:** v2's "always use the last attack" rule fixed Snover and Kyogre but made Mega Abomasnow ex worse. It
+  picked Frost Barrier (200) over Hammer-lanche (about 350 on average).
+- **What we tried:** Use Hammer-lanche whenever it's offered, otherwise keep the v2 rule.
+- **What went wrong:** I compared the attack IDs with `is` instead of `==`. No error, but v3 tied v2 (50.4%).
+- **What fixed it:** `==` checks the value, `is` checks for the exact same object. With `==`, v3 beat v2 55.4% of the time.
+- **What I learned:** The test has to be hard enough to show the change. v3 looked no better than v2 against random, and
+  only playing them against each other showed the difference.
+
+**v3 to v4 (Dec 23, 2026)**
+
+- **What we noticed:** The agent was still answering "do you want to go first?" at random.
+- **What we tried:** Claude tested several ideas against v3. Most barely helped, including the one we expected to matter
+  (playing Pokémon first). Always going first won 58.7%.
+- **What went wrong:** I compared the whole option to YES instead of `option.type`, so it kept answering at random.
+- **What fixed it:** Adding `.type`. v4 beat v3 58.9% of the time.
+- **What I learned:** All three of my silent bugs were the same mistake: comparing two different kinds of things. Now I ask
+  "are both sides the same kind of thing?" whenever I write `==`. Also, the simplest rule can beat the clever ones.
+
+**v4 to v5 (Dec 23 to 24, 2026)**
+
+- **What we noticed:** v2 and v3 won more in local tests but didn't rate higher than v1 on Kaggle. So I looked at how six
+  v4 games ended on Kaggle. In five, I had no Pokémon left, once with three Mega Abomasnow ex stuck in my hand.
+- **What we tried:** The deck had only 6 Pokémon I could play directly and nothing to search for them. Adding more Kyogre
+  made it worse. Swapping 4 Energy for 4 Poké Pad helped.
+- **What happened:** v5 only won 53.3% against v4 locally, but on Kaggle it was at 373.7 while v4 was at 296.4. Ratings are
+  noisy, but it's the best result so far.
+- **What I learned:** Look at real losses before writing more rules. I spent three versions improving how the agent played
+  its cards, when a big part of the problem was which cards it had.
+
+**v5 to v6 (Dec 24, 2026)**
+
+- **What we noticed:** In one Kaggle loss, I was 1 Prize card from winning but my deck was empty. Hammer-lanche discards 6
+  of my own cards every time.
+- **What we tried:** Only use Hammer-lanche with more than 6 cards left. I picked 6 so there's still a card to draw next
+  turn, and testing 0, 7, 12 and 18 didn't turn up anything clearly better.
+- **What happened:** It tied v5 (50.0% over 6,000 games), but v6 lost to an empty deck 5 times and v5 did 34 times.
+- **What I learned:** A change can do its job without moving the win rate. Empty decks are rare when my agent plays itself,
+  so this was a bet on real opponents. It was also my first version with no bugs on the first try.
+
+**Big picture so far**
+
+- Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
+  but only Kaggle shows whether a change works against different decks.
+- Most ideas don't work, even ones that sound obvious. Testing them first saved me from writing code for nothing.
+- Small samples lie. The same agent won 83 of 100 games in one run and about 90% over 1,000.
+
 ## Credits
 
 - **Kaggle provided:** the simulator (`agent/cg/`), the starter random agent (originally `agent/main.py`), and the
   sample Mega Abomasnow ex Water deck (`agent/deck.csv`).
 - **I wrote:** the first README, the start of v1 (the `MOVE_PRIORITY` list and the main-turn check), the v2 and v3 attack
-  code, the v4 go-first rule, and
-  the v5 deck edit. I also reviewed the Kaggle losses that led to v5.
+  code, the v4 go-first rule, the v5
+  deck edit, and the v6 deck-count rule (including choosing 6). I also reviewed the Kaggle losses that led to v5.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v5 strategy ideas, code outlines, hints and debugging for v2 to v4, the version vs
+  `train/random_agent.py`), the v1 to v6 strategy ideas, code outlines, hints and debugging for v2 to v4, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -64,3 +113,4 @@ setup is noted in the row.
 - Dec 23, 2026, 10:59 PM ET: v4 loss to Duo Trio, no Pokémon left with 3 Mega Abomasnow ex in hand (`Screenshot_2026-12-23_at_10.59.26PM.png`)
 - Dec 23, 2026, 11:00 to 11:01 PM ET: five more v4 losses: sarasibo, Wanchen Xu, 7N's Solo, Constantine Chenn, Pookimoonn
   (`Screenshot_2026-12-23_at_11.00.39PM.png`, `11.01.03PM`, `11.01.15PM`, `11.01.22PM`, `11.01.29PM`)
+- Dec 24, 2026, 10:16 AM ET: v0 to v5 ratings, v5 highest at 373.7 (`Screenshot_2026-12-24_at_10.16.31AM.png`)

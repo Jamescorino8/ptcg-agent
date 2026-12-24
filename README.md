@@ -60,6 +60,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 | v3      | Use Hammer-lanche when available, otherwise the last attack listed                 | 90.7% (and 55.4% vs v2 over 4,000 games) |
 | v4      | Always choose to go first                                                          | 93.0% (and 58.9% vs v3 over 4,000 games) |
 | v5      | Deck: 4 Water Energy replaced with 4 Poké Pad                                      | 95.4% (and 53.3% vs v4 over 4,000 games) |
+| v6      | Only use Hammer-lanche with more than 6 cards left in the deck                     | 95.8% (and 50.0% vs v5 over 6,000 games) |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities

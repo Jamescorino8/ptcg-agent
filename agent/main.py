@@ -60,7 +60,8 @@ def agent(obs_dict: dict) -> list[int]:
                 return [i]
 
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
-    # Attack: use Hammer-lanche if offered, otherwise the last attack listed.
+    # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
+    # (it discards 6), otherwise the last attack listed.
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
@@ -71,8 +72,9 @@ def agent(obs_dict: dict) -> list[int]:
                     matches.append(i)
             if matches:
                 if move_type == OptionType.ATTACK:
+                    cards_left = obs.current.players[obs.current.yourIndex].deckCount
                     for i in matches:
-                        if obs.select.option[i].attackId == HAMMER_LANCHE:
+                        if obs.select.option[i].attackId == HAMMER_LANCHE and cards_left > 6:
                             return [i]
                     return [matches[-1]]
                 return [matches[0]]
