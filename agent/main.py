@@ -101,6 +101,9 @@ def agent(obs_dict: dict) -> list[int]:
                 if option.type == move_type:
                     matches.append(i)
             if matches:
+                # Ogerpon's Ability draws a card, so stop using it before the deck runs out.
+                if move_type == OptionType.ABILITY and me.deckCount <= 20:
+                    continue
                 if move_type == OptionType.ATTACH:
                     if facing_crustle and me.active[0].id != KYOGRE:
                         for i in matches:

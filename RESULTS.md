@@ -13,9 +13,10 @@ setup is noted in the row.
 | Dec 23, 2026 | v5      | Deck change, no code change: 4 Water Energy replaced with 4 Poké Pad, which can find Snover or Kyogre. Setup change: opponents used the v4 deck; also tested against v4 | random; v4 | 1,000; 4,000 | 95.4%; 53.3% | Yes   | 373.7 on Dec 24, 2026, 10:16 AM ET (11h after upload); 387.2 on Dec 24, 2026, 3:43 PM ET (no longer active) | 0ac3675 |
 | Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling); 281.0 on Dec 24, 2026, 3:43 PM ET (5h after upload); 345.3 on Dec 25, 2026, 11:36 AM ET (1 day after upload) | 0283216 |
 | Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | 49e1d5b |
-| Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | 380.2 on Dec 24, 2026, 3:43 PM ET (4h after upload, still settling); 341.7 on Dec 25, 2026, 11:36 AM ET (1 day after upload) | a3ae18a |
-| Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | TBD | 9dcfe79 |
-| Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | TBD | TBD |
+| Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | 380.2 on Dec 24, 2026, 3:43 PM ET (4h after upload, still settling); 341.7 on Dec 25, 2026, 11:36 AM ET (1 day after upload); 330.0 on Dec 25, 2026, 9:37 PM ET | a3ae18a |
+| Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | 292.2 on Dec 25, 2026, 9:37 PM ET (10h after upload); 358.1 on Dec 26, 2026, 12:20 PM ET (1 day after upload) | 9dcfe79 |
+| Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload) | 9a98148 |
+| Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -42,6 +43,11 @@ setup is noted in the row.
   Pokémon.
 - Snover and Mega Abomasnow ex are weak to Metal, so Metal decks do double damage to them. Metal is v8's worst practice
   matchup: 41.5% over 5,000 games, against 67.3% for Mega Lucario ex.
+- Kaggle lets me download replays as JSON files, and they include both decks and every move. Each match is best of three.
+  In five v10 losses (Dec 26: jesmidd, Haoyi Zhang7, Lucas Block, OneOne213, Lynn.yun), I won 2 games and lost 10. At least
+  7 of the 10 ended with the opponent taking all their Prize cards. jesmidd and Lucas Block used the same Lucario deck.
+- My homemade Crustle deck was far too easy. v10 won 48.6% against it, but only about 9% against OneOne213's real Crustle
+  deck. Most of those losses were from an empty deck, because Ogerpon's Ability draws a card every time I use it.
 
 ## What I learned
 
@@ -149,6 +155,17 @@ setup is noted in the row.
   rules. My code still mattered, though: the same agent could play a new deck right away, which made testing hundreds of
   them possible.
 
+**v10 to v11 (Dec 26, 2026)**
+
+- **What we noticed:** I downloaded replays of five v10 losses. They include both decks, so I could finally test against
+  real opponents. The homemade Crustle deck had been far too easy: v10 won 8.9% against the real one.
+- **What we tried:** Adding Tapu Bulu, which can damage Crustle, made the other matchups worse. Drawing less when my deck
+  is low helped in most of them. It's the same idea as my v6 rule.
+- **What happened:** 8.9% to 25.7% against the real Crustle deck, and about 5 points better against Lucario and Alakazam.
+  Still a losing matchup, but a much better one.
+- **What I learned:** My tests are only as good as my practice opponents. An easy one told me I was fine when I wasn't. Two
+  lines of code fixed more than a whole new Pokémon did, and it worked on the first try.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -167,10 +184,11 @@ setup is noted in the row.
   code, the v4 go-first rule, the v5
   deck edit, the v6 deck-count rule (including choosing 6),
   the v7 bench Energy rule,
-  the v8 Crustle rules, the v9 replacement rule, and switched to the v10 deck. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
-  led to v9.
+  the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
+  rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  led to v9, and downloaded the replays that led to v11.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v10 strategy ideas, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), the v1 to v11 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -188,3 +206,5 @@ setup is noted in the row.
   Crustle) (`Screenshot_2026-12-24_at_10.51.56AM.png`, `10.52.03AM`, `10.52.10AM`, `10.52.21AM`)
 - Dec 24, 2026, 3:43 PM ET: v2 to v8 ratings, v8 at 380.2 and v6 at 281.0 (`Screenshot_2026-12-24_at_3.42.58PM.png`)
 - Dec 25, 2026, 11:36 AM ET: v3 to v8 ratings, v6 (345.3) and v8 (341.7) about even (`Screenshot_2026-12-25_at_11.36.14AM.png`)
+- Dec 25, 2026, 9:37 PM ET: last ratings before v10, v8 at 330.0 and v9 at 292.2 (`Screenshot_2026-12-25_at_9.37.25PM.png`)
+- Dec 26, 2026, 12:20 PM ET: v6 to v10 ratings, v10 highest at 412.6 and v9 at 358.1 (`Screenshot_2026-12-26_at_12.20.07PM.png`)
