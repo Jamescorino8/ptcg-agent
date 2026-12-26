@@ -56,6 +56,7 @@ def agent(obs_dict: dict) -> list[int]:
     CRUSTLE = 345
     KYOGRE = 721
     MEGA_ABOMASNOW = 723
+    OGERPON = 96
 
     me = obs.current.players[obs.current.yourIndex]
     opponent = obs.current.players[1 - obs.current.yourIndex]
@@ -91,7 +92,7 @@ def agent(obs_dict: dict) -> list[int]:
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
     # (it discards 6), otherwise the last attack listed.
-    # Attach: once the active Pokémon has 3+ Energy, attach to the bench instead.
+    # Attach: once the active Pokémon isn't Ogerpon and has 3+ Energy, attach to the bench instead.
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
@@ -110,7 +111,7 @@ def agent(obs_dict: dict) -> list[int]:
                             option = obs.select.option[i]
                             if option.inPlayArea == AreaType.BENCH and me.bench[option.inPlayIndex].id == KYOGRE:
                                 return [i]
-                    if len(me.active[0].energies) >= 3:
+                    if len(me.active[0].energies) >= 3 and me.active[0].id != OGERPON:
                         for i in matches:
                             if obs.select.option[i].inPlayArea == AreaType.BENCH:
                                 return [i]

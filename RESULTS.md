@@ -16,7 +16,8 @@ setup is noted in the row.
 | Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | 380.2 on Dec 24, 2026, 3:43 PM ET (4h after upload, still settling); 341.7 on Dec 25, 2026, 11:36 AM ET (1 day after upload); 330.0 on Dec 25, 2026, 9:37 PM ET | a3ae18a |
 | Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | 292.2 on Dec 25, 2026, 9:37 PM ET (10h after upload); 358.1 on Dec 26, 2026, 12:20 PM ET (1 day after upload) | 9dcfe79 |
 | Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload) | 9a98148 |
-| Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | TBD | TBD |
+| Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | TBD | 23eeee2 |
+| Dec 26, 2026 | v12     | Don't send Energy to the bench when Ogerpon is active, since its attack does 30 more damage per Energy. Setup change: also tested against v11 and the four real decks, now played by v11 | random; v11; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 5,000; 1,000 each | 99.6%; 52.3%; 91.9%; 93.3%; 21.1%; 97.1% (v11 got 90.8%, 92.7%, 22.1%, 98.2% against the four real decks) | Yes (small gain vs v11, tie vs the real decks) | TBD | TBD |
 
 ## Surprises
 
@@ -166,6 +167,16 @@ setup is noted in the row.
 - **What I learned:** My tests are only as good as my practice opponents. An easy one told me I was fine when I wasn't. Two
   lines of code fixed more than a whole new Pokémon did, and it worked on the first try.
 
+**v11 to v12 (Dec 26, 2026)**
+
+- **What we noticed:** My v7 rule sends Energy to the bench once the active Pokémon has 3. That made sense for Mega
+  Abomasnow ex, but Ogerpon does 30 more damage for every Energy, so the rule was holding it back.
+- **What we tried:** My idea was to keep the Energy on Ogerpon whenever it's active. Instead of adding a new loop, I added
+  one condition to the old rule.
+- **What happened:** 52.3% against v11, and about even against the four real decks.
+- **What I learned:** Old rules can go stale when something else changes. It's also often easier to change a rule than to
+  add another one that overrides it.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -185,10 +196,10 @@ setup is noted in the row.
   deck edit, the v6 deck-count rule (including choosing 6),
   the v7 bench Energy rule,
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
-  rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  rule and the v12 Ogerpon Energy rule (my idea). I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), the v1 to v11 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), most of the v1 to v12 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
