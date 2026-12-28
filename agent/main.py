@@ -57,6 +57,8 @@ def agent(obs_dict: dict) -> list[int]:
     KYOGRE = 721
     MEGA_ABOMASNOW = 723
     OGERPON = 96
+    WALLY = 1229
+    MEGA_FROSLASS = 861
 
     me = obs.current.players[obs.current.yourIndex]
     opponent = obs.current.players[1 - obs.current.yourIndex]
@@ -99,9 +101,18 @@ def agent(obs_dict: dict) -> list[int]:
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
+        # Wally's Compassion heals Froslass but returns its Energy to hand,
+        # so only play it before attaching for the turn. It's skipped everywhere else.
+        damage_taken = me.active[0].maxHp - me.active[0].hp
+        if not obs.current.energyAttached and me.active[0].id == MEGA_FROSLASS and damage_taken >= 100:
+            for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.PLAY and me.hand[option.index].id == WALLY:
+                    return [i]
         for move_type in MOVE_PRIORITY:
             matches = []
             for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.PLAY and me.hand[option.index].id == WALLY:
+                    continue
                 if option.type == move_type:
                     matches.append(i)
             if matches:
