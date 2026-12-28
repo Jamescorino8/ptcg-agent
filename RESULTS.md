@@ -14,10 +14,11 @@ setup is noted in the row.
 | Dec 24, 2026 | v6      | Only use Hammer-lanche with more than 6 cards left in my deck, otherwise the last attack listed. Setup change: also tested against v5 | random; v5 | 1,000; 6,000 | 95.8%; 50.0% | Yes (tie, but fixes a real Kaggle loss) | 457 on Dec 24, 2026, 10:52 AM ET (first half hour, still settling); 281.0 on Dec 24, 2026, 3:43 PM ET (5h after upload); 345.3 on Dec 25, 2026, 11:36 AM ET (1 day after upload) | 0283216 |
 | Dec 24, 2026 | v7      | If the active Pokémon has 3 or more Energy, attach to the bench instead. Setup change: also tested against v6, and against three practice decks (Crustle, Mega Excadrill ex, Mega Starmie ex) played by v6 | random; v6; Crustle; Excadrill; Starmie | 1,000; 6,000; 2,000 each | 95.5%; 50.8%; 41.2%; 57.1%; 67.2% (v6 got 41.9%, 56.3%, 66.2% on the practice decks) | Yes (about even, small gain at best) | Not uploaded | 49e1d5b |
 | Dec 24, 2026 | v8      | Against Crustle: send Energy to benched Kyogre, choose Kyogre after a knockout, and don't attack with Mega Abomasnow ex. Setup change: also tested against v7 and the practice decks (played by v6) | random; v7; Crustle; Excadrill; Starmie | 1,000; 3,000; 2,500; 1,200; 1,200 | 95.4%; 51.3%; 58.8%; 56.1%; 65.8% (v7 got 40.8% vs Crustle) | Yes | 380.2 on Dec 24, 2026, 3:43 PM ET (4h after upload, still settling); 341.7 on Dec 25, 2026, 11:36 AM ET (1 day after upload); 330.0 on Dec 25, 2026, 9:37 PM ET | a3ae18a |
-| Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | 292.2 on Dec 25, 2026, 9:37 PM ET (10h after upload); 358.1 on Dec 26, 2026, 12:20 PM ET (1 day after upload) | 9dcfe79 |
-| Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload) | 9a98148 |
-| Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | TBD | 23eeee2 |
-| Dec 26, 2026 | v12     | Don't send Energy to the bench when Ogerpon is active, since its attack does 30 more damage per Energy. Setup change: also tested against v11 and the four real decks, now played by v11 | random; v11; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 5,000; 1,000 each | 99.6%; 52.3%; 91.9%; 93.3%; 21.1%; 97.1% (v11 got 90.8%, 92.7%, 22.1%, 98.2% against the four real decks) | Yes (small gain vs v11, tie vs the real decks) | TBD | TBD |
+| Dec 24, 2026 | v9      | After a knockout, bring in the benched Pokémon with the most Energy (counted up to 3), with HP as the tiebreaker. The Crustle rule still goes first. Setup change: also tested against v8 and new practice decks based on my Kaggle opponents (Metal and Mega Lucario ex played by v8, Crustle played by v6) | random; v8; Metal; Lucario; Crustle | 1,000; 5,000; 4,500; 4,500; 2,500 | 95.2%; 52.2%; 44.3%; 70.6%; 60.3% (v8 got 41.5% vs Metal, 67.3% vs Lucario, 58.8% vs Crustle) | Yes | 292.2 on Dec 25, 2026, 9:37 PM ET (10h after upload); 358.1 on Dec 26, 2026, 12:20 PM ET (1 day after upload); 323.3 on Dec 26, 2026, 8:39 PM ET | 9dcfe79 |
+| Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload); 445.8 on Dec 26, 2026, 8:39 PM ET (1 day after upload); 408.3 on Dec 27, 2026, 9:41 PM ET (2 days after upload) | 9a98148 |
+| Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | 600 (starting) on Dec 26, 2026, 8:39 PM ET; 423.1 on Dec 27, 2026, 9:41 PM ET (1 day after upload) | 23eeee2 |
+| Dec 26, 2026 | v12     | Don't send Energy to the bench when Ogerpon is active, since its attack does 30 more damage per Energy. Setup change: also tested against v11 and the four real decks, now played by v11 | random; v11; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 5,000; 1,000 each | 99.6%; 52.3%; 91.9%; 93.3%; 21.1%; 97.1% (v11 got 90.8%, 92.7%, 22.1%, 98.2% against the four real decks) | Yes (small gain vs v11, tie vs the real decks) | Not uploaded | 113d382 |
+| Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -49,6 +50,12 @@ setup is noted in the row.
   7 of the 10 ended with the opponent taking all their Prize cards. jesmidd and Lucas Block used the same Lucario deck.
 - My homemade Crustle deck was far too easy. v10 won 48.6% against it, but only about 9% against OneOne213's real Crustle
   deck. Most of those losses were from an empty deck, because Ogerpon's Ability draws a card every time I use it.
+- Replays of five v11 losses (Dec 27: Duo Trio, wdz1314520, やる気元気ミワハルキ 2nd ver., Devyanshi_Parihar, chikawa456): I won 2 games
+  and lost 10, and 8 of the 10 were lost on Prize cards. My agent often ended its turn holding 5 or more Grass Energy.
+- Swapping some of that Energy for Boss's Orders, Energy Switch, Jumbo Ice Cream or Night Stretcher didn't help.
+- wdz1314520's Mega Froslass ex deck does 50 damage per card in the opponent's hand for 1 Energy, so holding cards made my
+  agent an easy target. In ten replays, my opponents held 6.5 cards on average when I attacked, enough for that attack to
+  knock out their active Pokémon 75% of the time.
 
 ## What I learned
 
@@ -155,6 +162,8 @@ setup is noted in the row.
 - **What I learned:** I spent days improving how my agent played a mediocre deck. The deck mattered more than most of my
   rules. My code still mattered, though: the same agent could play a new deck right away, which made testing hundreds of
   them possible.
+- **Update, one day later:** It carried over to Kaggle. v10 reached 445.8 while v9, with the same code and the old deck, was
+  at 323.3. This time the gap grew over the day instead of disappearing.
 
 **v10 to v11 (Dec 26, 2026)**
 
@@ -177,6 +186,17 @@ setup is noted in the row.
 - **What I learned:** Old rules can go stale when something else changes. It's also often easier to change a rule than to
   add another one that overrides it.
 
+**v12 to v13 (Dec 28, 2026)**
+
+- **What we noticed:** One of the decks that beat v11 does 50 damage for every card in the opponent's hand. My agent hoards
+  cards, so it was handing Mega Froslass ex huge attacks.
+- **What we tried:** First, swapping some of my extra Energy for more useful cards. That looked obvious and didn't help.
+  Then Claude had my agent play the deck that beat me, and it beat v12 63.9% of the time, so I switched to it.
+- **What happened:** About even with v12 on average against seven real decks (76.3% and 75.4%), but with no terrible
+  matchups. Crustle went from 21.6% and 41.0% to 60.2% and 53.6%.
+- **What I learned:** Losing to something is a good way to find out it works. Also, a steady deck can be better than one
+  that crushes some opponents and can't beat others. Next, my rules need to catch up: the agent still uses the wrong attack.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -196,10 +216,12 @@ setup is noted in the row.
   deck edit, the v6 deck-count rule (including choosing 6),
   the v7 bench Energy rule,
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
-  rule and the v12 Ogerpon Energy rule (my idea). I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  rule and the v12 Ogerpon Energy rule (my idea), and
+  switched to the v13 deck. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
+- **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v12 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), most of the v1 to v13 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -219,3 +241,5 @@ setup is noted in the row.
 - Dec 25, 2026, 11:36 AM ET: v3 to v8 ratings, v6 (345.3) and v8 (341.7) about even (`Screenshot_2026-12-25_at_11.36.14AM.png`)
 - Dec 25, 2026, 9:37 PM ET: last ratings before v10, v8 at 330.0 and v9 at 292.2 (`Screenshot_2026-12-25_at_9.37.25PM.png`)
 - Dec 26, 2026, 12:20 PM ET: v6 to v10 ratings, v10 highest at 412.6 and v9 at 358.1 (`Screenshot_2026-12-26_at_12.20.07PM.png`)
+- Dec 26, 2026, 8:39 PM ET: v11 just uploaded, v10 at 445.8 and v9 at 323.3 after about a day (`Screenshot_2026-12-26_at_8.39.03PM.png`)
+- Dec 27, 2026, 9:41 PM ET: v8 to v11 ratings, v11 at 423.1 and v10 at 408.3 (`Screenshot_2026-12-27_at_9.41.17PM.png`)
