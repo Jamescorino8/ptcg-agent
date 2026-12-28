@@ -68,6 +68,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 | v11     | Stop using Abilities with 20 or fewer cards left                                   | 99.0% (and 25.7% vs a real Crustle deck, up from 8.9%) |
 | v12     | Keep Energy on Ogerpon when it's active                                            | 99.6% (and 52.3% vs v11 over 5,000 games)              |
 | v13     | New deck: Mega Froslass ex                                                         | 98.9% (and 63.9% vs v12 over 2,000 games)              |
+| v14     | Use Resentful Refrain when the opponent holds more than 3 cards                    | 98.6% (and 53.1% vs v13 over 3,000 games)              |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities

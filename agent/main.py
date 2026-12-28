@@ -65,6 +65,9 @@ def agent(obs_dict: dict) -> list[int]:
     # power it up, bring it in after a knockout, and never attack with Mega Abomasnow.
     facing_crustle = any(p and p.id == CRUSTLE for p in opponent.active)
 
+    # Mega Froslass: 50 damage per card in the opponent's hand. Its other attack always does 150.
+    RESENTFUL_REFRAIN = 1240
+
     # Going first wins more often with this deck, so always say yes.
     if obs.select.context == SelectContext.IS_FIRST:
         for i, option in enumerate(obs.select.option):
@@ -120,6 +123,8 @@ def agent(obs_dict: dict) -> list[int]:
                         continue
                     cards_left = me.deckCount
                     for i in matches:
+                        if obs.select.option[i].attackId == RESENTFUL_REFRAIN and opponent.handCount > 3:
+                            return [i]
                         if obs.select.option[i].attackId == HAMMER_LANCHE and cards_left > 6:
                             return [i]
                     return [matches[-1]]

@@ -18,7 +18,8 @@ setup is noted in the row.
 | Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload); 445.8 on Dec 26, 2026, 8:39 PM ET (1 day after upload); 408.3 on Dec 27, 2026, 9:41 PM ET (2 days after upload) | 9a98148 |
 | Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | 600 (starting) on Dec 26, 2026, 8:39 PM ET; 423.1 on Dec 27, 2026, 9:41 PM ET (1 day after upload) | 23eeee2 |
 | Dec 26, 2026 | v12     | Don't send Energy to the bench when Ogerpon is active, since its attack does 30 more damage per Energy. Setup change: also tested against v11 and the four real decks, now played by v11 | random; v11; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 5,000; 1,000 each | 99.6%; 52.3%; 91.9%; 93.3%; 21.1%; 97.1% (v11 got 90.8%, 92.7%, 22.1%, 98.2% against the four real decks) | Yes (small gain vs v11, tie vs the real decks) | Not uploaded | 113d382 |
-| Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | TBD | TBD |
+| Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | TBD | 2f516ce |
+| Dec 28, 2026 | v14     | With Mega Froslass ex, use Resentful Refrain when the opponent holds more than 3 cards, otherwise Absolute Snow. Setup change: also tested against v13 and the seven real decks, played by v12 | random; v13; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 3,000; 500 each | 98.6%; 53.1%; 75.6%; 57.4%; 59.2%; 93.4%; 61.4%; 95.8%; 92.2% (average 76.4%, v13 got 75.3%) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -197,6 +198,17 @@ setup is noted in the row.
 - **What I learned:** Losing to something is a good way to find out it works. Also, a steady deck can be better than one
   that crushes some opponents and can't beat others. Next, my rules need to catch up: the agent still uses the wrong attack.
 
+**v13 to v14 (Dec 28, 2026)**
+
+- **What we noticed:** My v2 rule always uses the last attack, so Mega Froslass ex kept using Absolute Snow (150 damage)
+  even when Resentful Refrain (50 per card in the opponent's hand) would have done much more.
+- **What we tried:** Use Resentful Refrain when the opponent holds more than 3 cards. At exactly 3 the damage ties, and
+  Absolute Snow also puts the opponent to sleep.
+- **What happened:** 53.1% against v13, and about even against the real decks. It could matter more on Kaggle, where my
+  opponents held 6.5 cards on average.
+- **What I learned:** Work out the cutoff with math before testing it. It was also my third code change in a row
+  (v11, v12 and v14) that worked on the first try.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -217,11 +229,12 @@ setup is noted in the row.
   the v7 bench Energy rule,
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
   rule and the v12 Ogerpon Energy rule (my idea), and
-  switched to the v13 deck. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  switched to the v13 deck, and wrote the v14 attack
+  rule (including working out the cutoff). I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v13 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), most of the v1 to v14 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
