@@ -1,6 +1,9 @@
 import json
 import time
 from pathlib import Path
+from rich.layout import Layout
+from rich.console import Console
+from rich.panel import Panel
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY_PATH = ROOT / "replays" / "132173968.json"
@@ -8,10 +11,13 @@ REPLAY_PATH = ROOT / "replays" / "132173968.json"
 
 def main():
     replay = load_file(REPLAY_PATH)
-    frame_count = len(replay['steps'][0][0]['visualize'])
+    # layout = build_board(replay['steps'][0][0]['visualize'][75]['current'], replay['info']['TeamNames'])
+    console = Console()
+    # console.print(layout)
 
     for frame in replay['steps'][0][0]['visualize']:
-        print(describe_frame(replay['info']['TeamNames'], frame['current']))
+        layout = build_board(frame['current'], replay['info']['TeamNames'])
+        console.print(layout)
         time.sleep(1)
 
 
@@ -21,19 +27,54 @@ def load_file(path):
     return data
 
 
-def describe_frame(team_names, current_frame):
-    frame = [f"turn {current_frame['turn']}"]
-    for i, player in enumerate(current_frame['players']):
+def describe_frame(frame, team_names):
+    described = [f"turn {frame['turn']}"]
+    for i, player in enumerate(frame['players']):
         player_frame = f"{team_names[i]}: "
         if len(player['active']):
-            for j, pokemon in enumerate(player['active']):
-                if len(pokemon):
-                    player_frame += f"{pokemon['name']} {pokemon['hp']}/{pokemon['maxHp']}, "
+            active = player['active'][0]
+            player_frame += f"{active['name']} {active['hp']}/{active['maxHp']}"
         else:
-            player_frame += "None, "
-        player_frame += f"{len(player['prize'])} prizes"
-        frame.append(player_frame)
-    return " | ".join(frame)
+            player_frame += "None"
+        player_frame += f", {len(player['prize'])} prizes"
+        described.append(player_frame)
+    return " | ".join(described)
+
+
+def build_board(frame, team_names):
+    layout = Layout()
+    layout.split_row(Layout(name='left'), Layout(name='right', ratio=2))
+    layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
+    layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
+
+    layout['log'].update("log goes here")
+    layout['choices'].update("choices goes here")
+    you_index = team_names.index('James Corino')
+    opponent_index = 0 if you_index == 1 else 1
+    layout['opponent'].update(build_player(frame['players'][opponent_index], team_names[opponent_index]))
+    layout['you'].update(build_player(frame['players'][you_index], team_names[you_index]))
+    return layout
+
+
+def build_player(player, player_name):
+    built = []
+    if len(player['active']):
+        active = player['active'][0]
+        built.append(f"Active: {active['name']} {active['hp']}/{active['maxHp']}")
+    else:
+        built.append("Active: None")
+
+    bench = []
+    if player['bench']:
+        for pokemon in player['bench']:
+            bench.append(pokemon['name'])
+    else:
+        built.append("None")
+    built.append("Bench: " + ", ".join(bench))
+
+    built.append(f"Prizes: {len(player['prize'])}   Deck: {player['deckCount']}   Hand: {player['handCount']}")
+
+    return Panel("\n".join(built), title=player_name)
 
 
 if __name__ == "__main__":
