@@ -7,7 +7,7 @@ from rich.live import Live
 from rich.align import Align
 
 ROOT = Path(__file__).resolve().parents[1]
-REPLAY_PATH = ROOT / "replays" / "132173968.json"
+REPLAY_PATH = ROOT / "replays" / "132385008.json"
 
 YOU_COLOR = "dodger_blue1"
 OPPONENT_COLOR = "dark_orange"
@@ -21,17 +21,19 @@ def main():
     card_names = get_card_names(frames[0])
     game = 1
     wins = [0, 0]
-    game_over = False
     with Live(screen=True) as live:
         for i, frame in enumerate(frames):
             game_over = False
+            big_moment = False
             for log in frame['logs']:
                 line = describe_log(log, replay['info']['TeamNames'], card_names, game)
                 if line is not None:
                     history.append(line)
-                if log['type'] == "Result":
+                if log['type'] == 'Result':
                     game_over = True
                     wins[log['result']] += 1
+                if log['type'] in ('Attack', 'HpChange', 'Evolve'):
+                    big_moment = True
             if i + 1 < len(frames):
                 picked = frames[i + 1]['selected']
             else:
@@ -42,8 +44,10 @@ def main():
                 time.sleep(5)
                 history.clear()
                 game += 1
+            elif big_moment:
+                time.sleep(1.5)
             else:
-                time.sleep(0.5)
+                time.sleep(0.15)
 
 
 def load_file(path):
@@ -93,7 +97,7 @@ def build_player(player, player_name):
     built = []
     if len(player['active']):
         active = player['active'][0]
-        built.append(f"Active: {active['name']} {active['hp']}/{active['maxHp']}")
+        built.append(f"Active: {active['name']} {active['hp']}/{active['maxHp']}   Energy: {len(active['energies'])}")
         built.append(build_hp_bar(active['hp'], active['maxHp']))
     else:
         built.append("Active: None")
@@ -149,6 +153,8 @@ def describe_log(log, team_names, card_names, game):
         described = f"{marker} {card_names[log['cardId']]}"
     elif log_type == "Attach":
         described = f"{marker} + {card_names[log['cardId']]}"
+    elif log_type == "Evolve":
+        described = f"{marker} {card_names[log['cardIdTarget']]} → {card_names[log['cardId']]}"
     elif log_type == "Result":
         described = f"{marker} Game {game}: {team_names[log['result']]} Wins!"
     else:
