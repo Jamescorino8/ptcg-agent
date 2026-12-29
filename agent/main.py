@@ -113,6 +113,9 @@ def agent(obs_dict: dict) -> list[int]:
             for i, option in enumerate(obs.select.option):
                 if option.type == OptionType.PLAY and me.hand[option.index].id == WALLY:
                     continue
+                # Skip Stadium Abilities. The opponent's Surfing Beach swapped out my powered Pokémon.
+                if option.type == OptionType.ABILITY and option.area == AreaType.STADIUM:
+                    continue
                 if option.type == move_type:
                     matches.append(i)
             if matches:

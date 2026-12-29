@@ -18,9 +18,10 @@ setup is noted in the row.
 | Dec 25, 2026 | v10     | New deck, no code change: Teal Mask Ogerpon ex (Grass) replaces the sample Mega Abomasnow ex deck. Setup change: opponents used the v9 deck (random and v9) or the practice decks, all but random played by v9 | random; v9; Metal; Lucario; Starmie; Crustle | 1,000; 2,000; 1,000 each | 99.1%; 72.3%; 90.3%; 90.3%; 96.3%; 48.6% (v9's deck got 40.7% vs Metal, 62.0% vs Lucario, 63.7% vs Starmie, 50.7% vs Crustle, over 300 games each) | Yes | 412.6 on Dec 26, 2026, 12:20 PM ET (15h after upload); 445.8 on Dec 26, 2026, 8:39 PM ET (1 day after upload); 408.3 on Dec 27, 2026, 9:41 PM ET (2 days after upload); 433.5 on Dec 28, 2026, 1:11 PM ET (no longer active) | 9a98148 |
 | Dec 26, 2026 | v11     | Don't use Abilities with 20 or fewer cards left in my deck, since Ogerpon's Ability draws a card. Setup change: also tested against v10 and four real decks from my Kaggle replays, played by v10 | random; v10; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 3,000; 1,000 each | 99.0%; 49.4%; 94.4%; 90.2%; 25.7%; 93.4% (v10 got 89.3%, 89.9%, 8.9%, 88.5% against the four real decks) | Yes | 600 (starting) on Dec 26, 2026, 8:39 PM ET; 423.1 on Dec 27, 2026, 9:41 PM ET (1 day after upload); 407.5 on Dec 28, 2026, 1:11 PM ET (2 days after upload) | 23eeee2 |
 | Dec 26, 2026 | v12     | Don't send Energy to the bench when Ogerpon is active, since its attack does 30 more damage per Energy. Setup change: also tested against v11 and the four real decks, now played by v11 | random; v11; Lucario; Ogerpon/Hydrapple; Crustle; Alakazam | 1,000; 5,000; 1,000 each | 99.6%; 52.3%; 91.9%; 93.3%; 21.1%; 97.1% (v11 got 90.8%, 92.7%, 22.1%, 98.2% against the four real decks) | Yes (small gain vs v11, tie vs the real decks) | Not uploaded | 113d382 |
-| Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | 501.3 on Dec 28, 2026, 1:11 PM ET (33 min after upload, still settling) | 2f516ce |
+| Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | 501.3 on Dec 28, 2026, 1:11 PM ET (33 min after upload, still settling); 381.9 on Dec 29, 2026, 11:07 AM ET (about 22h after upload) | 2f516ce |
 | Dec 28, 2026 | v14     | With Mega Froslass ex, use Resentful Refrain when the opponent holds more than 3 cards, otherwise Absolute Snow. Setup change: also tested against v13 and the seven real decks, played by v12 | random; v13; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 3,000; 500 each | 98.6%; 53.1%; 75.6%; 57.4%; 59.2%; 93.4%; 61.4%; 95.8%; 92.2% (average 76.4%, v13 got 75.3%) | Yes | TBD | 6dc8d45 |
-| Dec 28, 2026 | v15     | Only play Wally's Compassion before attaching Energy, and only when the active Mega Froslass ex has taken 100 or more damage. Setup change: also tested against v12, v14 and the seven real decks, played by v12 | random; v12; v14; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 4,000; 450 each | 99.0%; 75.2%; 60.5%; 83.8%; 61.6%; 61.1%; 96.2%; 72.9%; 98.0%; 91.1% (average 80.7%, v14 got 78.0%) | Yes | TBD | cc6b025 |
+| Dec 28, 2026 | v15     | Only play Wally's Compassion before attaching Energy, and only when the active Mega Froslass ex has taken 100 or more damage. Setup change: also tested against v12, v14 and the seven real decks, played by v12 | random; v12; v14; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 4,000; 450 each | 99.0%; 75.2%; 60.5%; 83.8%; 61.6%; 61.1%; 96.2%; 72.9%; 98.0%; 91.1% (average 80.7%, v14 got 78.0%) | Yes | 459.5 on Dec 29, 2026, 11:07 AM ET (about 22h after upload) | cc6b025 |
+| Dec 29, 2026 | v16     | Never use a Stadium's Ability, such as the opponent's Surfing Beach. Setup change: also tested against v15 and the five new decks from the v15 replays, played by v15 | random; v15; Hangrui Jiao; realcdh; karthic Chockalingam S; boonies; Jules Evers (Crustle) | 1,000; 1,800; 900 each | 99.3%; 49.3%; 78.4%; 75.0%; 90.8%; 90.7%; 10.0% (average 69.0%, v15 got 66.1%) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -62,6 +63,13 @@ setup is noted in the row.
   about 3 points better was probably luck.
 - In 450 test games, v14's Mega Froslass ex ended 278 turns without attacking because it had no Energy. The likely cause is
   Wally's Compassion, which heals it but returns all its Energy to my hand, usually after I'd already attached for the turn.
+- v15 replays (5 matches, 2 won and 3 lost): in the loss to Hangrui Jiao, my agent used the opponent's Stadium, Surfing
+  Beach, on 11 turns. It swaps the active Water Pokémon with a benched one. On 5 of those turns it swapped a
+  powered Mega Froslass ex for a Pokémon with no Energy and couldn't attack. I lost game 3 by one prize.
+- v15 replays: in the loss to Jules Evers, Mega Froslass ex attacked Crustle 14 times for 0 damage. My v8 Crustle rules
+  only cover Kyogre and Mega Abomasnow ex, so they do nothing for the new deck.
+- Regular Froslass isn't a Pokémon ex, so Crustle can't block it. Adding two raised the average against three Crustle decks
+  by about 8 to 10 points, but lowered it against ten other decks by about 4 to 6, so I didn't add them.
 
 ## What I learned
 
@@ -224,6 +232,19 @@ setup is noted in the row.
   worth 55.6%, and playing it in the right order got the rest.
 - **What I learned:** The same card can hurt or help depending on the order you play it. Counting what my agent actually
   does each turn showed me a problem I'd never have guessed from the win rate.
+- **Update, one day later:** On Kaggle, v15 was at 459.5 and v13 at 381.9 with the same deck, so the v14 and v15 rules look
+  like they help against real opponents too. It's my highest rating after about a full day so far.
+
+**v15 to v16 (Dec 29, 2026)**
+
+- **What we noticed:** In a loss to Hangrui Jiao, my agent kept swapping out its powered Mega Froslass ex for a Pokémon
+  with no Energy, then couldn't attack.
+- **What we tried:** The swap came from the opponent's Stadium, Surfing Beach. The game lists it as an Ability, and my agent
+  used every Ability it was offered. Now it skips any Ability that comes from a Stadium.
+- **What happened:** 57.7% to 78.4% against that deck, and no real change against the other four or against v15. In a check
+  of 150 games each, those four decks never offered a usable Stadium, so small differences there are luck.
+- **What I learned:** Just because the game offers a move doesn't mean it helps me. "Use every Ability" was a fine rule for
+  my old deck, but it also covered cards my opponent brought.
 
 **Big picture so far**
 
@@ -246,11 +267,11 @@ setup is noted in the row.
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
   rule and the v12 Ogerpon Energy rule (my idea), and
   switched to the v13 deck, and wrote the v14 attack
-  rule (including working out the cutoff) and the v15 Wally's Compassion rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  rule (including working out the cutoff), the v15 Wally's Compassion rules, and the v16 Stadium rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v15 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), most of the v1 to v16 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots
@@ -273,3 +294,4 @@ setup is noted in the row.
 - Dec 26, 2026, 8:39 PM ET: v11 just uploaded, v10 at 445.8 and v9 at 323.3 after about a day (`Screenshot_2026-12-26_at_8.39.03PM.png`)
 - Dec 27, 2026, 9:41 PM ET: v8 to v11 ratings, v11 at 423.1 and v10 at 408.3 (`Screenshot_2026-12-27_at_9.41.17PM.png`)
 - Dec 28, 2026, 1:11 PM ET: v10, v11 and v13 ratings, v13 at 501.3 after 33 minutes (`Screenshot_2026-12-28_at_1.11.45PM.png`)
+- Dec 29, 2026, 11:07 AM ET: v9 to v15 ratings, v15 at 459.5 and v13 at 381.9 after about a day (`Screenshot_2026-12-29_at_11.07.18AM.png`)
