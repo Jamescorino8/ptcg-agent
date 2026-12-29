@@ -168,6 +168,31 @@ def describe_log(log, team_names, card_names, attack_names, game):
     return described
 
 
+def build_choices(frame, team_names, picked, card_names, attack_names):
+    who = frame['current']['yourIndex']
+    hand = frame['current']['players'][who]['hand']
+
+    lines = []
+    for n, option in enumerate(frame['select']['option']):
+        text = option['type']
+        if text == 'Play':
+            text += f" {hand[option['index']]['name']}"
+        elif text == 'Attach':
+            text += f" {hand[option['index']]['name']}"
+        elif text == 'Attack':
+            text += f" {attack_names[option['attackId']]}"
+        elif text == 'Card':
+            text = get_option_name(frame, option, card_names)
+        elif text == 'End':
+            text += " turn"
+        if n in picked:
+            text = f"> {text}"
+        else:
+            text = f"  {text}"
+        lines.append(text)
+    return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
+
+
 def get_card_names(frame):
     names = {}
     for player in frame['current']['players']:
@@ -183,27 +208,20 @@ def get_attack_names():
     return names
 
 
-def build_choices(frame, team_names, picked, card_names, attack_names):
-    who = frame['current']['yourIndex']
-    hand = frame['current']['players'][who]['hand']
-
-    lines = []
-    for n, option in enumerate(frame['select']['option']):
-        text = option['type']
-        if text == 'Play':
-            text += f" {hand[option['index']]['name']}"
-        elif text == 'Attach':
-            text += f" {hand[option['index']]['name']}"
-        elif text == 'Attack':
-            text += f" {attack_names[option['attackId']]}"
-        elif text == 'End':
-            text += " turn"
-        if n in picked:
-            text = f"> {text}"
-        else:
-            text = f"  {text}"
-        lines.append(text)
-    return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
+def get_option_name(frame, option, card_names):
+    player = option['playerIndex']
+    places = {
+        1: frame['select']['deck'],
+        2: frame['current']['players'][player]['hand'],
+        3: frame['current']['players'][player]['discard'],
+        4: frame['current']['players'][player]['active'],
+        5: frame['current']['players'][player]['bench'],
+        12: frame['current']['looking'],
+    }
+    if option['area'] not in places:
+        return "Prize Card"
+    card = places[option['area']][option['index']]
+    return card_names[card['id']]
 
 
 if __name__ == "__main__":
