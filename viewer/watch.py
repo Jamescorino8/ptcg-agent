@@ -4,25 +4,42 @@ from pathlib import Path
 from rich.layout import Layout
 from rich.panel import Panel
 from rich.live import Live
+from rich.align import Align
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY_PATH = ROOT / "replays" / "132173968.json"
+
+YOU_COLOR = "dodger_blue1"
+OPPONENT_COLOR = "dark_orange"
+MY_NAME = "James Corino"
 
 
 def main():
     replay = load_file(REPLAY_PATH)
     history = []
     card_names = get_card_names(replay['steps'][0][0]['visualize'][0])
+    game = 1
+    wins = [0, 0]
+    game_over = False
     with Live(screen=True) as live:
         for frame in replay['steps'][0][0]['visualize']:
+            game_over = False
             for log in frame['logs']:
-                line = describe_log(log, replay['info']['TeamNames'], card_names)
+                line = describe_log(log, replay['info']['TeamNames'], card_names, game)
                 if line is not None:
                     history.append(line)
-            layout = build_board(frame, replay['info']['TeamNames'], history)
+                if log['type'] == "Result":
+                    game_over = True
+                    wins[log['result']] += 1
+
+            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game)
             live.update(layout)
-            time.sleep(0.5)
-        time.sleep(5)
+            if game_over:
+                time.sleep(5)
+                history.clear()
+                game += 1
+            else:
+                time.sleep(0.5)
 
 
 def load_file(path):
@@ -46,16 +63,23 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names, history):
+def build_board(frame, team_names, history, wins, game):
     layout = Layout()
-    layout.split_row(Layout(name='left'), Layout(name='right', ratio=2))
+    layout.split_column(Layout(name='header', size=3), Layout(name='body'))
+    layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
     layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
     layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
 
+    you_index = team_names.index(MY_NAME)
+    opponent_index = 0 if you_index == 1 else 1
+    colors = [YOU_COLOR if 0 == you_index else OPPONENT_COLOR, YOU_COLOR if 1 == you_index else OPPONENT_COLOR]
+
+    layout['header'].update(
+        Panel(
+            Align.center(
+                f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
     layout['choices'].update("choices goes here")
-    you_index = team_names.index('James Corino')
-    opponent_index = 0 if you_index == 1 else 1
     layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
     layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
@@ -80,7 +104,8 @@ def build_player(player, player_name):
 
     built.append(f"Prizes: {len(player['prize'])}   Deck: {player['deckCount']}   Hand: {player['handCount']}")
 
-    return Panel("\n".join(built), title=player_name)
+    return Panel("\n".join(built), title=player_name,
+                 border_style=YOU_COLOR if player_name == MY_NAME else OPPONENT_COLOR)
 
 
 def build_hp_bar(hp, max_hp):
@@ -102,18 +127,26 @@ def build_log(history):
     return Panel("\n".join(history[::-1]), title="Log")
 
 
-def describe_log(log, team_names, card_names):
+def describe_log(log, team_names, card_names, game):
     log_type = log['type']
+    you_index = team_names.index(MY_NAME)
+    if log_type == "Result":
+        who = log['result']
+    else:
+        who = log['playerIndex']
+    color = YOU_COLOR if who == you_index else OPPONENT_COLOR
+    marker = f"[{color}]▶[/{color}]"
+
     if log_type == "Attack":
-        described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} attacks"
+        described = f"{marker} {card_names[log['cardId']]} attacks"
     elif log_type == "HpChange":
-        described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} takes {abs(log['value'])} damage"
+        described = f"{marker} {card_names[log['cardId']]} {log['value']}"
     elif log_type == "Play":
-        described = f"{team_names[log['playerIndex']]} plays {card_names[log['cardId']]}"
+        described = f"{marker} {card_names[log['cardId']]}"
     elif log_type == "Attach":
-        described = f"{team_names[log['playerIndex']]} attaches {card_names[log['cardId']]}"
+        described = f"{marker} + {card_names[log['cardId']]}"
     elif log_type == "Result":
-        described = f"{team_names[log['result']]} Wins!"
+        described = f"{marker} Game {game}: {team_names[log['result']]} Wins!"
     else:
         described = None
     return described
