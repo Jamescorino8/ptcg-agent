@@ -21,7 +21,8 @@ setup is noted in the row.
 | Dec 28, 2026 | v13     | New deck, no code change: wdz1314520's Mega Froslass ex deck, copied from a replay of a match I lost. Setup change: opponents used the v12 deck (random and v12) or seven real decks from my Kaggle replays, all but random played by v12 | random; v12; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 500 each | 98.9%; 63.9%; 75.4%; 60.2%; 53.6%; 93.8%; 64.6%; 96.8%; 89.8% (v12 got 94.4%, 21.6%, 41.0%, 98.2%, 74.8%, 99.6%, 98.4% against the seven real decks) | Yes | 501.3 on Dec 28, 2026, 1:11 PM ET (33 min after upload, still settling); 381.9 on Dec 29, 2026, 11:07 AM ET (about 22h after upload) | 2f516ce |
 | Dec 28, 2026 | v14     | With Mega Froslass ex, use Resentful Refrain when the opponent holds more than 3 cards, otherwise Absolute Snow. Setup change: also tested against v13 and the seven real decks, played by v12 | random; v13; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 3,000; 500 each | 98.6%; 53.1%; 75.6%; 57.4%; 59.2%; 93.4%; 61.4%; 95.8%; 92.2% (average 76.4%, v13 got 75.3%) | Yes | TBD | 6dc8d45 |
 | Dec 28, 2026 | v15     | Only play Wally's Compassion before attaching Energy, and only when the active Mega Froslass ex has taken 100 or more damage. Setup change: also tested against v12, v14 and the seven real decks, played by v12 | random; v12; v14; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 4,000; 450 each | 99.0%; 75.2%; 60.5%; 83.8%; 61.6%; 61.1%; 96.2%; 72.9%; 98.0%; 91.1% (average 80.7%, v14 got 78.0%) | Yes | 459.5 on Dec 29, 2026, 11:07 AM ET (about 22h after upload) | cc6b025 |
-| Dec 29, 2026 | v16     | Never use a Stadium's Ability, such as the opponent's Surfing Beach. Setup change: also tested against v15 and the five new decks from the v15 replays, played by v15 | random; v15; Hangrui Jiao; realcdh; karthic Chockalingam S; boonies; Jules Evers (Crustle) | 1,000; 1,800; 900 each | 99.3%; 49.3%; 78.4%; 75.0%; 90.8%; 90.7%; 10.0% (average 69.0%, v15 got 66.1%) | Yes | TBD | TBD |
+| Dec 29, 2026 | v16     | Never use a Stadium's Ability, such as the opponent's Surfing Beach. Setup change: also tested against v15 and the five new decks from the v15 replays, played by v15 | random; v15; Hangrui Jiao; realcdh; karthic Chockalingam S; boonies; Jules Evers (Crustle) | 1,000; 1,800; 900 each | 99.3%; 49.3%; 78.4%; 75.0%; 90.8%; 90.7%; 10.0% (average 69.0%, v15 got 66.1%) | Yes | TBD | 25bb373 |
+| Dec 29, 2026 | v17     | Against Crustle decks, save Boss's Orders until Crustle is active, then pull in the opponent's lowest-HP benched Pokémon that isn't a Crustle. Setup change: also tested against v16, three Crustle decks and ten other real decks, all played by v15 | random; v16; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Crustle (Jules Evers); ten other decks | 1,000; 2,000; 800 each; 340 each | 99.5%; 49.3%; 67.8%; 77.7%; 9.4% (Crustle average 51.6%, v16 got 46.0%); other decks average 82.6% (v16 got 83.2%) | Yes | TBD | TBD |
 
 ## Surprises
 
@@ -246,6 +247,18 @@ setup is noted in the row.
 - **What I learned:** Just because the game offers a move doesn't mean it helps me. "Use every Ability" was a fine rule for
   my old deck, but it also covered cards my opponent brought.
 
+**v16 to v17 (Dec 29, 2026)**
+
+- **What we noticed:** Mega Froslass ex attacked Crustle 14 times for 0 damage in one match. My old Crustle rules were
+  written for a different deck.
+- **What we tried:** Boss's Orders pulls one of the opponent's benched Pokémon into the active spot. Against Crustle decks, my
+  agent now saves it until Crustle is in front, then pulls in the weakest Pokémon it can damage.
+- **What happened:** 57.8% to 67.8% and 69.8% to 77.7% against two Crustle decks. It did nothing against Jules Evers's deck
+  (about 10% either way), and the other ten decks stayed about the same.
+- **What I learned:** I didn't need a new card, just a better time to play one I already had. I also kept mixing up whose
+  cards I was looking at: my hand, my bench or the opponent's bench. The random agent test never caught it, because that
+  opponent doesn't play Crustle.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing versions,
@@ -267,11 +280,11 @@ setup is noted in the row.
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
   rule and the v12 Ogerpon Energy rule (my idea), and
   switched to the v13 deck, and wrote the v14 attack
-  rule (including working out the cutoff), the v15 Wally's Compassion rules, and the v16 Stadium rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 Boss's Orders rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v16 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
+  `train/random_agent.py`), most of the v1 to v17 strategy ideas, replay analysis, the deck search and v10 deck list, code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
 ## Screenshots

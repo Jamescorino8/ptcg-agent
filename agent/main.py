@@ -59,6 +59,8 @@ def agent(obs_dict: dict) -> list[int]:
     OGERPON = 96
     WALLY = 1229
     MEGA_FROSLASS = 861
+    DWEBBLE = 344
+    BOSS_ORDERS = 1182
 
     me = obs.current.players[obs.current.yourIndex]
     opponent = obs.current.players[1 - obs.current.yourIndex]
@@ -66,6 +68,7 @@ def agent(obs_dict: dict) -> list[int]:
     # Crustle takes no damage from Pokémon ex, so use Kyogre against it instead:
     # power it up, bring it in after a knockout, and never attack with Mega Abomasnow.
     facing_crustle = any(p and p.id == CRUSTLE for p in opponent.active)
+    crustle_seen = any(p and p.id in (CRUSTLE, DWEBBLE) for p in opponent.active + opponent.bench)
 
     # Mega Froslass: 50 damage per card in the opponent's hand. Its other attack always does 150.
     RESENTFUL_REFRAIN = 1240
@@ -94,6 +97,20 @@ def agent(obs_dict: dict) -> list[int]:
                 best_score = score
         return [best]
 
+    # After Boss's Orders, pull in the opponent's weakest benched Pokémon that isn't a Crustle.
+    if facing_crustle and obs.select.context == SelectContext.SWITCH:
+        best = None
+        lowest_hp = 9999
+        for i, option in enumerate(obs.select.option):
+            if option.playerIndex == obs.current.yourIndex:
+                continue
+            pokemon = opponent.bench[option.index]
+            if pokemon.id != CRUSTLE and pokemon.hp < lowest_hp:
+                best = i
+                lowest_hp = pokemon.hp
+        if best is not None:
+            return [best]
+
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
     # (it discards 6), otherwise the last attack listed.
@@ -101,6 +118,11 @@ def agent(obs_dict: dict) -> list[int]:
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
+        # Crustle is in front: play Boss's Orders if there's something else to pull in.
+        if facing_crustle and any(p and p.id != CRUSTLE for p in opponent.bench):
+            for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.PLAY and me.hand[option.index].id == BOSS_ORDERS:
+                    return [i]
         # Wally's Compassion heals Froslass but returns its Energy to hand,
         # so only play it before attaching for the turn. It's skipped everywhere else.
         damage_taken = me.active[0].maxHp - me.active[0].hp
@@ -115,6 +137,9 @@ def agent(obs_dict: dict) -> list[int]:
                     continue
                 # Skip Stadium Abilities. The opponent's Surfing Beach swapped out my powered Pokémon.
                 if option.type == OptionType.ABILITY and option.area == AreaType.STADIUM:
+                    continue
+                # Against Crustle decks, save Boss's Orders for the rule above.
+                if option.type == OptionType.PLAY and me.hand[option.index].id == BOSS_ORDERS and crustle_seen:
                     continue
                 if option.type == move_type:
                     matches.append(i)

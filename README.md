@@ -71,6 +71,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 | v14     | Use Resentful Refrain when the opponent holds more than 3 cards                    | 98.6% (and 53.1% vs v13 over 3,000 games)                |
 | v15     | Play Wally's Compassion before attaching Energy, only when hurt                    | 99.0% (and 60.5% vs v14 over 4,000 games)                |
 | v16     | Never use a Stadium's Ability                                                      | 99.3% (and 78.4% vs a Surfing Beach deck, up from 57.7%) |
+| v17     | Save Boss's Orders for when Crustle is in front                                    | 99.5% (Crustle decks: 51.6% average, up from 46.0%)      |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities
