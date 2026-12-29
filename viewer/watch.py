@@ -22,6 +22,7 @@ def main():
             layout = build_board(frame, replay['info']['TeamNames'], history)
             live.update(layout)
             time.sleep(0.5)
+        time.sleep(5)
 
 
 def load_file(path):
@@ -98,21 +99,23 @@ def build_hp_bar(hp, max_hp):
 
 
 def build_log(history):
-    return Panel("\n".join(history[-10:]), title="Log")
+    return Panel("\n".join(history[::-1]), title="Log")
 
 
 def describe_log(log, team_names, card_names):
     log_type = log['type']
-
     if log_type == "Attack":
         described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} attacks"
     elif log_type == "HpChange":
         described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} takes {abs(log['value'])} damage"
     elif log_type == "Play":
         described = f"{team_names[log['playerIndex']]} plays {card_names[log['cardId']]}"
+    elif log_type == "Attach":
+        described = f"{team_names[log['playerIndex']]} attaches {card_names[log['cardId']]}"
+    elif log_type == "Result":
+        described = f"{team_names[log['result']]} Wins!"
     else:
         described = None
-
     return described
 
 
