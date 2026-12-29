@@ -2,7 +2,6 @@ import json
 import time
 from pathlib import Path
 from rich.layout import Layout
-from rich.console import Console
 from rich.panel import Panel
 from rich.live import Live
 
@@ -12,12 +11,9 @@ REPLAY_PATH = ROOT / "replays" / "132173968.json"
 
 def main():
     replay = load_file(REPLAY_PATH)
-    # layout = build_board(replay['steps'][0][0]['visualize'][75]['current'], replay['info']['TeamNames'])
-    console = Console()
-    # console.print(layout)
     with Live(screen=True) as live:
         for frame in replay['steps'][0][0]['visualize']:
-            layout = build_board(frame['current'], replay['info']['TeamNames'])
+            layout = build_board(frame, replay['info']['TeamNames'])
             live.update(layout)
             time.sleep(0.5)
 
@@ -29,8 +25,9 @@ def load_file(path):
 
 
 def describe_frame(frame, team_names):
-    described = [f"turn {frame['turn']}"]
-    for i, player in enumerate(frame['players']):
+    current = frame['current']
+    described = [f"turn {current['turn']}"]
+    for i, player in enumerate(current['players']):
         player_frame = f"{team_names[i]}: "
         if len(player['active']):
             active = player['active'][0]
@@ -48,12 +45,12 @@ def build_board(frame, team_names):
     layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
     layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
 
-    layout['log'].update("log goes here")
+    layout['log'].update(build_log(frame['logs'], team_names))
     layout['choices'].update("choices goes here")
     you_index = team_names.index('James Corino')
     opponent_index = 0 if you_index == 1 else 1
-    layout['opponent'].update(build_player(frame['players'][opponent_index], team_names[opponent_index]))
-    layout['you'].update(build_player(frame['players'][you_index], team_names[you_index]))
+    layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
+    layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
 
 
@@ -92,6 +89,30 @@ def build_hp_bar(hp, max_hp):
         color = "red"
 
     return f"[{color}]{"█" * bar_length}{"░" * (MAX_BARS - bar_length)}[/{color}]"
+
+
+def build_log(logs, team_names):
+    lines = []
+    for log in logs:
+        line = describe_log(log, team_names)
+        if line is not None:
+            lines.append(line)
+    return Panel("\n".join(lines), title="Log")
+
+
+def describe_log(log, team_names):
+    log_type = log['type']
+
+    if log_type == "Attack":
+        described = f"{team_names[log['playerIndex']]}'s {log['cardId']} attacks with {log['attackId']}"
+    elif log_type == "HpChange":
+        described = f"{team_names[log['playerIndex']]}'s {log['cardId']} takes {abs(log['value'])} damage"
+    elif log_type == "Play":
+        described = f"{team_names[log['playerIndex']]} plays {log['cardId']}"
+    else:
+        described = None
+
+    return described
 
 
 if __name__ == "__main__":
