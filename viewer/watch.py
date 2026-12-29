@@ -61,6 +61,7 @@ def build_player(player, player_name):
     if len(player['active']):
         active = player['active'][0]
         built.append(f"Active: {active['name']} {active['hp']}/{active['maxHp']}")
+        built.append(build_hp_bar(active['hp'], active['maxHp']))
     else:
         built.append("Active: None")
 
@@ -69,12 +70,27 @@ def build_player(player, player_name):
         for pokemon in player['bench']:
             bench.append(pokemon['name'])
     else:
-        built.append("None")
+        bench.append("None")
     built.append("Bench: " + ", ".join(bench))
 
     built.append(f"Prizes: {len(player['prize'])}   Deck: {player['deckCount']}   Hand: {player['handCount']}")
 
     return Panel("\n".join(built), title=player_name)
+
+
+def build_hp_bar(hp, max_hp):
+    MAX_BARS = 20
+    percentage = hp / max_hp
+    bar_length = max(1, round(percentage * MAX_BARS))
+
+    if percentage > 0.50:
+        color = "green"
+    elif percentage > 0.25:
+        color = "yellow"
+    else:
+        color = "red"
+
+    return f"[{color}]{"█" * bar_length}{"░" * (MAX_BARS - bar_length)}[/{color}]"
 
 
 if __name__ == "__main__":
