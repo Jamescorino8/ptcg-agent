@@ -84,6 +84,10 @@ setup is noted in the row.
 - Regular Froslass isn't a Pokémon ex, so Crustle can't block it. Adding two raised the average against three Crustle
   decks
   by about 8 to 10 points, but lowered it against ten other decks by about 4 to 6, so I didn't add them.
+- The top player on the leaderboard (pengurei) uses almost the same deck as karthic Chockalingam S, who my v15 beat 2-1. Only
+  one card is different. When my v17 played pengurei's deck, it won only 7.0% of 600 games against my own deck.
+- Choosing search cards on purpose instead of at random (tested, not added) won 52.5% of 3,000 games against v17, but didn't
+  raise the average against 14 real decks (76.5% against 77.0% for v17, 360 games each).
 
 ## What I learned
 
