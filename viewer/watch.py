@@ -16,13 +16,14 @@ MY_NAME = "James Corino"
 
 def main():
     replay = load_file(REPLAY_PATH)
+    frames = replay['steps'][0][0]['visualize']
     history = []
-    card_names = get_card_names(replay['steps'][0][0]['visualize'][0])
+    card_names = get_card_names(frames[0])
     game = 1
     wins = [0, 0]
     game_over = False
     with Live(screen=True) as live:
-        for frame in replay['steps'][0][0]['visualize']:
+        for i, frame in enumerate(frames):
             game_over = False
             for log in frame['logs']:
                 line = describe_log(log, replay['info']['TeamNames'], card_names, game)
@@ -31,8 +32,11 @@ def main():
                 if log['type'] == "Result":
                     game_over = True
                     wins[log['result']] += 1
-
-            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game)
+            if i + 1 < len(frames):
+                picked = frames[i + 1]['selected']
+            else:
+                picked = []
+            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked)
             live.update(layout)
             if game_over:
                 time.sleep(5)
@@ -63,7 +67,7 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names, history, wins, game):
+def build_board(frame, team_names, history, wins, game, picked):
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
     layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
@@ -79,7 +83,7 @@ def build_board(frame, team_names, history, wins, game):
             Align.center(
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
-    layout['choices'].update("choices goes here")
+    layout['choices'].update(build_choices(frame, picked))
     layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
     layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
@@ -158,6 +162,18 @@ def get_card_names(frame):
         for card in player['deck']:
             names[card['id']] = card['name']
     return names
+
+
+def build_choices(frame, picked):
+    lines = []
+    for n, option in enumerate(frame['select']['option']):
+        text = option['type']
+        if n in picked:
+            text = f"> {text}"
+        else:
+            text = f"  {text}"
+        lines.append(text)
+    return Panel("\n".join(lines), title='Choices')
 
 
 if __name__ == "__main__":
