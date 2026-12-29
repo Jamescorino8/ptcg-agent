@@ -4,6 +4,7 @@ from pathlib import Path
 from rich.layout import Layout
 from rich.console import Console
 from rich.panel import Panel
+from rich.live import Live
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY_PATH = ROOT / "replays" / "132173968.json"
@@ -14,11 +15,11 @@ def main():
     # layout = build_board(replay['steps'][0][0]['visualize'][75]['current'], replay['info']['TeamNames'])
     console = Console()
     # console.print(layout)
-
-    for frame in replay['steps'][0][0]['visualize']:
-        layout = build_board(frame['current'], replay['info']['TeamNames'])
-        console.print(layout)
-        time.sleep(1)
+    with Live(screen=True) as live:
+        for frame in replay['steps'][0][0]['visualize']:
+            layout = build_board(frame['current'], replay['info']['TeamNames'])
+            live.update(layout)
+            time.sleep(0.5)
 
 
 def load_file(path):
