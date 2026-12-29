@@ -83,7 +83,7 @@ def build_board(frame, team_names, history, wins, game, picked, card_names):
             Align.center(
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
-    layout['choices'].update(build_choices(frame, picked, card_names))
+    layout['choices'].update(build_choices(frame, team_names, picked, card_names))
     layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
     layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
@@ -164,7 +164,7 @@ def get_card_names(frame):
     return names
 
 
-def build_choices(frame, picked, card_names):
+def build_choices(frame, team_names, picked, card_names):
     who = frame['current']['yourIndex']
     hand = frame['current']['players'][who]['hand']
 
@@ -182,7 +182,7 @@ def build_choices(frame, picked, card_names):
         else:
             text = f"  {text}"
         lines.append(text)
-    return Panel("\n".join(lines), title=f'Choices: {who}')
+    return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
 
 
 if __name__ == "__main__":
