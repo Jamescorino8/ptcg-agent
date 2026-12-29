@@ -48,6 +48,17 @@ python train/evaluate.py --baseline   # random vs random, should be ~50%
 The tested agent (`agent/main.py`) and the frozen random agent (`train/random_agent.py`) swap seats every game. The
 simulator has its own randomness, so results vary by about ±2.5 points at 1,000 games.
 
+## Watch a replay
+
+A terminal viewer for Kaggle match replays, built with [Rich](https://github.com/Textualize/rich).
+
+```bash
+pip install rich
+python viewer/watch.py
+```
+
+Download a replay from Kaggle, put it in `replays/`, and set `REPLAY_PATH` and `MY_NAME` in `viewer/watch.py`.
+
 ## Status
 
 Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
