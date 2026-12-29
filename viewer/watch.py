@@ -11,9 +11,15 @@ REPLAY_PATH = ROOT / "replays" / "132173968.json"
 
 def main():
     replay = load_file(REPLAY_PATH)
+    history = []
+    card_names = get_card_names(replay['steps'][0][0]['visualize'][0])
     with Live(screen=True) as live:
         for frame in replay['steps'][0][0]['visualize']:
-            layout = build_board(frame, replay['info']['TeamNames'])
+            for log in frame['logs']:
+                line = describe_log(log, replay['info']['TeamNames'], card_names)
+                if line is not None:
+                    history.append(line)
+            layout = build_board(frame, replay['info']['TeamNames'], history)
             live.update(layout)
             time.sleep(0.5)
 
@@ -39,13 +45,13 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names):
+def build_board(frame, team_names, history):
     layout = Layout()
     layout.split_row(Layout(name='left'), Layout(name='right', ratio=2))
     layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
     layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
 
-    layout['log'].update(build_log(frame['logs'], team_names))
+    layout['log'].update(build_log(history))
     layout['choices'].update("choices goes here")
     you_index = team_names.index('James Corino')
     opponent_index = 0 if you_index == 1 else 1
@@ -91,28 +97,31 @@ def build_hp_bar(hp, max_hp):
     return f"[{color}]{"█" * bar_length}{"░" * (MAX_BARS - bar_length)}[/{color}]"
 
 
-def build_log(logs, team_names):
-    lines = []
-    for log in logs:
-        line = describe_log(log, team_names)
-        if line is not None:
-            lines.append(line)
-    return Panel("\n".join(lines), title="Log")
+def build_log(history):
+    return Panel("\n".join(history[-10:]), title="Log")
 
 
-def describe_log(log, team_names):
+def describe_log(log, team_names, card_names):
     log_type = log['type']
 
     if log_type == "Attack":
-        described = f"{team_names[log['playerIndex']]}'s {log['cardId']} attacks with {log['attackId']}"
+        described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} attacks"
     elif log_type == "HpChange":
-        described = f"{team_names[log['playerIndex']]}'s {log['cardId']} takes {abs(log['value'])} damage"
+        described = f"{team_names[log['playerIndex']]}'s {card_names[log['cardId']]} takes {abs(log['value'])} damage"
     elif log_type == "Play":
-        described = f"{team_names[log['playerIndex']]} plays {log['cardId']}"
+        described = f"{team_names[log['playerIndex']]} plays {card_names[log['cardId']]}"
     else:
         described = None
 
     return described
+
+
+def get_card_names(frame):
+    names = {}
+    for player in frame['current']['players']:
+        for card in player['deck']:
+            names[card['id']] = card['name']
+    return names
 
 
 if __name__ == "__main__":
