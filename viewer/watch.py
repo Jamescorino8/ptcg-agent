@@ -1,3 +1,4 @@
+import sys
 import json
 import time
 from pathlib import Path
@@ -7,6 +8,9 @@ from rich.live import Live
 from rich.align import Align
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "agent"))
+from cg.api import all_attack
+
 REPLAY_PATH = ROOT / "replays" / "132385008.json"
 
 YOU_COLOR = "dodger_blue1"
@@ -19,6 +23,7 @@ def main():
     frames = replay['steps'][0][0]['visualize']
     history = []
     card_names = get_card_names(frames[0])
+    attack_names = get_attack_names()
     game = 1
     wins = [0, 0]
     with Live(screen=True) as live:
@@ -26,19 +31,20 @@ def main():
             game_over = False
             big_moment = False
             for log in frame['logs']:
-                line = describe_log(log, replay['info']['TeamNames'], card_names, game)
+                line = describe_log(log, replay['info']['TeamNames'], card_names, attack_names, game)
                 if line is not None:
                     history.append(line)
                 if log['type'] == 'Result':
                     game_over = True
                     wins[log['result']] += 1
-                if log['type'] in ('Attack', 'HpChange', 'Evolve'):
+                elif log['type'] in ('Attack', 'HpChange', 'Evolve'):
                     big_moment = True
             if i + 1 < len(frames):
                 picked = frames[i + 1]['selected']
             else:
                 picked = []
-            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked, card_names)
+            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked, card_names,
+                                 attack_names)
             live.update(layout)
             if game_over:
                 time.sleep(5)
@@ -71,10 +77,10 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names, history, wins, game, picked, card_names):
+def build_board(frame, team_names, history, wins, game, picked, card_names, attack_names):
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
-    layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
+    layout['body'].split_row(Layout(name='left'), Layout(name='right'))
     layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
     layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
 
@@ -87,7 +93,7 @@ def build_board(frame, team_names, history, wins, game, picked, card_names):
             Align.center(
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
-    layout['choices'].update(build_choices(frame, team_names, picked, card_names))
+    layout['choices'].update(build_choices(frame, team_names, picked, card_names, attack_names))
     layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
     layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
@@ -135,7 +141,7 @@ def build_log(history):
     return Panel("\n".join(history[::-1]), title="Log")
 
 
-def describe_log(log, team_names, card_names, game):
+def describe_log(log, team_names, card_names, attack_names, game):
     log_type = log['type']
     you_index = team_names.index(MY_NAME)
     if log_type == "Result":
@@ -146,7 +152,7 @@ def describe_log(log, team_names, card_names, game):
     marker = f"[{color}]▶[/{color}]"
 
     if log_type == "Attack":
-        described = f"{marker} {card_names[log['cardId']]} attacks"
+        described = f"{marker} {card_names[log['cardId']]}: {attack_names[log['attackId']]}"
     elif log_type == "HpChange":
         described = f"{marker} {card_names[log['cardId']]} {log['value']}"
     elif log_type == "Play":
@@ -170,7 +176,14 @@ def get_card_names(frame):
     return names
 
 
-def build_choices(frame, team_names, picked, card_names):
+def get_attack_names():
+    names = {}
+    for attack in all_attack():
+        names[attack.attackId] = attack.name
+    return names
+
+
+def build_choices(frame, team_names, picked, card_names, attack_names):
     who = frame['current']['yourIndex']
     hand = frame['current']['players'][who]['hand']
 
@@ -181,6 +194,8 @@ def build_choices(frame, team_names, picked, card_names):
             text += f" {hand[option['index']]['name']}"
         elif text == 'Attach':
             text += f" {hand[option['index']]['name']}"
+        elif text == 'Attack':
+            text += f" {attack_names[option['attackId']]}"
         elif text == 'End':
             text += " turn"
         if n in picked:
