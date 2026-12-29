@@ -111,10 +111,10 @@ def build_player(player, player_name):
     bench = []
     if player['bench']:
         for pokemon in player['bench']:
-            bench.append(pokemon['name'])
+            bench.append(f"{pokemon['name']} {pokemon['hp']}/{pokemon['maxHp']}   Energy: {len(pokemon['energies'])}")
     else:
         bench.append("None")
-    built.append("Bench: " + ", ".join(bench))
+    built.append("Bench:\n   " + "\n   ".join(bench))
 
     built.append(f"Prizes: {len(player['prize'])}   Deck: {player['deckCount']}   Hand: {player['handCount']}")
 
