@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -7,8 +8,11 @@ REPLAY_PATH = ROOT / "replays" / "132173968.json"
 
 def main():
     replay = load_file(REPLAY_PATH)
-    print(describe_frame(replay['info']['TeamNames'], replay['steps'][0][0]['visualize'][75]['current']))
-    print(describe_frame(replay['info']['TeamNames'], replay['steps'][0][0]['visualize'][31]['current']))
+    frame_count = len(replay['steps'][0][0]['visualize'])
+
+    for frame in replay['steps'][0][0]['visualize']:
+        print(describe_frame(replay['info']['TeamNames'], frame['current']))
+        time.sleep(1)
 
 
 def load_file(path):
