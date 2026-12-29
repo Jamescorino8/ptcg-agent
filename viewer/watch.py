@@ -36,7 +36,7 @@ def main():
                 picked = frames[i + 1]['selected']
             else:
                 picked = []
-            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked)
+            layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked, card_names)
             live.update(layout)
             if game_over:
                 time.sleep(5)
@@ -67,7 +67,7 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names, history, wins, game, picked):
+def build_board(frame, team_names, history, wins, game, picked, card_names):
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
     layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
@@ -83,7 +83,7 @@ def build_board(frame, team_names, history, wins, game, picked):
             Align.center(
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
-    layout['choices'].update(build_choices(frame, picked))
+    layout['choices'].update(build_choices(frame, picked, card_names))
     layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
     layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
     return layout
@@ -164,16 +164,25 @@ def get_card_names(frame):
     return names
 
 
-def build_choices(frame, picked):
+def build_choices(frame, picked, card_names):
+    who = frame['current']['yourIndex']
+    hand = frame['current']['players'][who]['hand']
+
     lines = []
     for n, option in enumerate(frame['select']['option']):
         text = option['type']
+        if text == 'Play':
+            text += f" {hand[option['index']]['name']}"
+        elif text == 'Attach':
+            text += f" {hand[option['index']]['name']}"
+        elif text == 'End':
+            text += " turn"
         if n in picked:
             text = f"> {text}"
         else:
             text = f"  {text}"
         lines.append(text)
-    return Panel("\n".join(lines), title='Choices')
+    return Panel("\n".join(lines), title=f'Choices: {who}')
 
 
 if __name__ == "__main__":
