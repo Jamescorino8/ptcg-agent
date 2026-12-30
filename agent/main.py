@@ -1,7 +1,34 @@
 import os
 import random
 
-from cg.api import Observation, to_observation_class, SelectType, OptionType, SelectContext, AreaType
+from cg.api import Observation, to_observation_class, SelectType, OptionType, SelectContext, AreaType, all_card_data
+
+# Main-turn move order: develop the board first (evolve, attach Energy,
+# play cards, use Abilities), then attack, which ends the turn.
+# Retreat is last so the agent never retreats instead of attacking or ending.
+MOVE_PRIORITY = [
+    OptionType.EVOLVE,
+    OptionType.ATTACH,
+    OptionType.PLAY,
+    OptionType.ABILITY,
+    OptionType.ATTACK,
+    OptionType.END,
+    OptionType.RETREAT,
+]
+
+CARDS = {card.cardId: card for card in all_card_data()}
+
+# Attack and card IDs, from cg/api.py (all_attack, all_card_data)
+HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on average
+CRUSTLE = 345
+KYOGRE = 721
+MEGA_ABOMASNOW = 723
+OGERPON = 96
+WALLY = 1229
+MEGA_FROSLASS = 861
+DWEBBLE = 344
+BOSS_ORDERS = 1182
+WATER_ENERGY = 3
 
 
 def read_deck_csv() -> list[int]:
@@ -21,18 +48,31 @@ def read_deck_csv() -> list[int]:
     return deck
 
 
-# Main-turn move order: develop the board first (evolve, attach Energy,
-# play cards, use Abilities), then attack, which ends the turn.
-# Retreat is last so the agent never retreats instead of attacking or ending.
-MOVE_PRIORITY = [
-    OptionType.EVOLVE,
-    OptionType.ATTACH,
-    OptionType.PLAY,
-    OptionType.ABILITY,
-    OptionType.ATTACK,
-    OptionType.END,
-    OptionType.RETREAT,
-]
+def prize_value(card_id):
+    card = CARDS[card_id]
+    if card.megaEx:
+        return 3
+    elif card.ex:
+        return 2
+    return 1
+
+
+def knockout_prizes(pokemon, damage):
+    if pokemon.id == CRUSTLE or pokemon.hp > damage:
+        return 0
+    return prize_value(pokemon.id)
+
+
+def estimate_damage(obs, me, opponent):
+    energy = len(me.active[0].energies)
+    if not obs.current.energyAttached and any(p.id == WATER_ENERGY for p in me.hand):
+        energy += 1
+    if me.active[0].id != MEGA_FROSLASS or energy == 0:
+        return 0
+    damage = 50 * opponent.handCount
+    if energy >= 3:
+        damage = damage if damage > 150 else 150
+    return damage
 
 
 def agent(obs_dict: dict) -> list[int]:
@@ -50,17 +90,6 @@ def agent(obs_dict: dict) -> list[int]:
         # The deck is a list of 60 card IDs.
         # The deck must comply with the Pokémon Trading Card Game rules.
         return read_deck_csv()
-
-    # Attack and card IDs, from cg/api.py (all_attack, all_card_data)
-    HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on average
-    CRUSTLE = 345
-    KYOGRE = 721
-    MEGA_ABOMASNOW = 723
-    OGERPON = 96
-    WALLY = 1229
-    MEGA_FROSLASS = 861
-    DWEBBLE = 344
-    BOSS_ORDERS = 1182
 
     me = obs.current.players[obs.current.yourIndex]
     opponent = obs.current.players[1 - obs.current.yourIndex]
@@ -111,6 +140,22 @@ def agent(obs_dict: dict) -> list[int]:
         if best is not None:
             return [best]
 
+    # After Boss's Orders, pull in the Pokémon worth the most prizes that I can knock out.
+    if not facing_crustle and obs.select.context == SelectContext.SWITCH:
+        damage = estimate_damage(obs, me, opponent)
+        best = None
+        best_score = None
+        for i, option in enumerate(obs.select.option):
+            if option.playerIndex == obs.current.yourIndex:
+                continue
+            pokemon = opponent.bench[option.index]
+            score = (knockout_prizes(pokemon, damage) * 1000) - pokemon.hp
+            if best is None or score > best_score:
+                best = i
+                best_score = score
+        if best is not None:
+            return [best]
+
     # Main turn: find the first move type in MOVE_PRIORITY that is available.
     # Attack: use Hammer-lanche if offered and more than 6 cards are left in the deck
     # (it discards 6), otherwise the last attack listed.
@@ -120,6 +165,14 @@ def agent(obs_dict: dict) -> list[int]:
     if obs.select.type == SelectType.MAIN:
         # Crustle is in front: play Boss's Orders if there's something else to pull in.
         if facing_crustle and any(p and p.id != CRUSTLE for p in opponent.bench):
+            for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.PLAY and me.hand[option.index].id == BOSS_ORDERS:
+                    return [i]
+        # Play Boss's Orders only if it gets a more valuable knockout than their active Pokémon.
+        damage = estimate_damage(obs, me, opponent)
+        active_prizes = knockout_prizes(opponent.active[0], damage)
+        bench_prizes = max((knockout_prizes(p, damage) for p in opponent.bench), default=0)
+        if not facing_crustle and bench_prizes > active_prizes:
             for i, option in enumerate(obs.select.option):
                 if option.type == OptionType.PLAY and me.hand[option.index].id == BOSS_ORDERS:
                     return [i]
@@ -140,6 +193,10 @@ def agent(obs_dict: dict) -> list[int]:
                     continue
                 # Against Crustle decks, save Boss's Orders for the rule above.
                 if option.type == OptionType.PLAY and me.hand[option.index].id == BOSS_ORDERS and crustle_seen:
+                    continue
+                # Don't swap away a better knockout.
+                if option.type == OptionType.PLAY and me.hand[
+                    option.index].id == BOSS_ORDERS and active_prizes > bench_prizes:
                     continue
                 if option.type == move_type:
                     matches.append(i)

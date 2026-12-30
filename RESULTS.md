@@ -23,6 +23,7 @@ setup is noted in the row.
 | Dec 28, 2026 | v15     | Only play Wally's Compassion before attaching Energy, and only when the active Mega Froslass ex has taken 100 or more damage. Setup change: also tested against v12, v14 and the seven real decks, played by v12                                                                                             | random; v12; v14; Lucario; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Alakazam; Snover; Dragapult; Ogerpon mix | 1,000; 2,000; 4,000; 450 each     | 99.0%; 75.2%; 60.5%; 83.8%; 61.6%; 61.1%; 96.2%; 72.9%; 98.0%; 91.1% (average 80.7%, v14 got 78.0%)                                                  | Yes                                            | 459.5 on Dec 29, 2026, 11:07 AM ET (about 22h after upload); 452.6 on Dec 30, 2026, 10:04 AM ET                                                                                                                                   | cc6b025 |
 | Dec 29, 2026 | v16     | Never use a Stadium's Ability, such as the opponent's Surfing Beach. Setup change: also tested against v15 and the five new decks from the v15 replays, played by v15                                                                                                                                        | random; v15; Hangrui Jiao; realcdh; karthic Chockalingam S; boonies; Jules Evers (Crustle)                            | 1,000; 1,800; 900 each            | 99.3%; 49.3%; 78.4%; 75.0%; 90.8%; 90.7%; 10.0% (average 69.0%, v15 got 66.1%)                                                                       | Yes                                            | not uploaded separately (included in v17)                                                                                                                                                                                         | 25bb373 |
 | Dec 29, 2026 | v17     | Against Crustle decks, save Boss's Orders until Crustle is active, then pull in the opponent's lowest-HP benched Pokémon that isn't a Crustle. Setup change: also tested against v16, three Crustle decks and ten other real decks, all played by v15                                                        | random; v16; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Crustle (Jules Evers); ten other decks                 | 1,000; 2,000; 800 each; 340 each  | 99.5%; 49.3%; 67.8%; 77.7%; 9.4% (Crustle average 51.6%, v16 got 46.0%); other decks average 82.6% (v16 got 83.2%)                                   | Yes                                            | 600.0 (starting) on Dec 29, 2026, 12:08 PM ET, 2 minutes after upload; 486.1 on Dec 30, 2026, 10:04 AM ET (about 22h after upload)                                                                                                | 39857bd |
+| Dec 30, 2026 | v18     | Only play Boss's Orders if it gets a more valuable knockout than the opponent's active Pokémon, and pull in the most valuable target. Setup change: also tested against v17, the 14 earlier real decks and five new ones from the v17 replays, all played by v17                                             | random; v17; 14 earlier real decks; five new real decks                                                               | 1,000; 4,000; 200 each; 500 each  | 98.6%; 50.4%; average 75.1% (v17 got 75.8%); average 77.4% (v17 got 74.6% over 250 each)                                                                | Yes, because the replays showed the mistake, not because of the local results | TBD                                                                                                                                                                                                                               | TBD     |
 
 ## Surprises
 
@@ -88,6 +89,11 @@ setup is noted in the row.
   one card is different. When my v17 played pengurei's deck, it won only 7.0% of 600 games against my own deck.
 - Choosing search cards on purpose instead of at random (tested, not added) won 52.5% of 3,000 games against v17, but didn't
   raise the average against 14 real decks (76.5% against 77.0% for v17, 360 games each).
+- v17 replays (5 lost matches, 2 games won and 10 lost): I looked at every Boss's Orders my agent played in ten real matches.
+  In 7 of 24, it swapped to a target worth fewer prizes than one it could already knock out. Against André Salgado, it
+  swapped away the Genesect ex that would have won the game, then lost next turn.
+- v17 replays: Crustle beat me again (李文杰, 0-2), with 17 attacks for 0 damage. In game 1, Crustle was often alone, so
+  Boss's Orders had nothing to pull in. In game 2, my agent used it twice while Snorunt was active and did only 10 damage.
 
 ## What I learned
 
@@ -310,6 +316,16 @@ setup is noted in the row.
 - **Update, one day later:** v17 was at 486.1 and v15 at 452.6. It's my highest rating after about a full day so far, but a
   34-point gap could still be luck.
 
+**v17 to v18 (Dec 30, 2026)**
+
+- **What we noticed:** In ten real matches, 7 of my agent's 24 Boss's Orders plays gave up a more valuable knockout. One of
+  them gave up a win.
+- **What we tried:** My agent now estimates its damage, counts how many prizes each knockout is worth, and only swaps when it
+  gets more prizes that way.
+- **What happened:** About even with v17 in local games (50.4% over 4,000). An early test said 52.9%, but that was mostly luck.
+- **What I learned:** My practice games can't show everything, because the opponents play by my own agent's rules. Real
+  replays found a mistake that the win rate didn't.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing
@@ -334,13 +350,13 @@ setup is noted in the row.
   the v8 Crustle rules, the v9 replacement rule, switched to the v10 deck, and wrote the v11 low-deck
   rule and the v12 Ogerpon Energy rule (my idea), and
   switched to the v13 deck, and wrote the v14 attack
-  rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 Boss's
-  Orders rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 and
+  v18 Boss's Orders rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **I also wrote:** the terminal replay viewer (`viewer/watch.py`), using the Rich library.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v17 strategy ideas, replay analysis, the deck search and v10 deck list,
+  `train/random_agent.py`), most of the v1 to v18 strategy ideas, replay analysis, the deck search and v10 deck list,
   code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
