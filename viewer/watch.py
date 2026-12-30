@@ -6,6 +6,8 @@ from rich.layout import Layout
 from rich.panel import Panel
 from rich.live import Live
 from rich.align import Align
+from rich.columns import Columns
+from rich.console import Group
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
@@ -80,9 +82,8 @@ def describe_frame(frame, team_names):
 def build_board(frame, team_names, history, wins, game, picked, card_names, attack_names):
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
-    layout['body'].split_row(Layout(name='left'), Layout(name='right'))
+    layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
     layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
-    layout['right'].split_column(Layout(name='opponent'), Layout(name='you'))
 
     you_index = team_names.index(MY_NAME)
     opponent_index = 0 if you_index == 1 else 1
@@ -94,47 +95,20 @@ def build_board(frame, team_names, history, wins, game, picked, card_names, atta
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
     layout['choices'].update(build_choices(frame, team_names, picked, card_names, attack_names))
-    layout['opponent'].update(build_player(frame['current']['players'][opponent_index], team_names[opponent_index]))
-    layout['you'].update(build_player(frame['current']['players'][you_index], team_names[you_index]))
+    layout['right'].update(build_field(frame, team_names, you_index, opponent_index))
     return layout
 
 
-def build_player(player, player_name):
-    built = []
-    if len(player['active']):
-        active = player['active'][0]
-        built.append(f"Active: {active['name']} {active['hp']}/{active['maxHp']}   Energy: {len(active['energies'])}")
-        built.append(build_hp_bar(active['hp'], active['maxHp']))
-    else:
-        built.append("Active: None")
-
-    bench = []
-    if player['bench']:
-        for pokemon in player['bench']:
-            bench.append(f"{pokemon['name']} {pokemon['hp']}/{pokemon['maxHp']}   Energy: {len(pokemon['energies'])}")
-    else:
-        bench.append("None")
-    built.append("Bench:\n   " + "\n   ".join(bench))
-
-    built.append(f"Prizes: {len(player['prize'])}   Deck: {player['deckCount']}   Hand: {player['handCount']}")
-
-    return Panel("\n".join(built), title=player_name,
-                 border_style=YOU_COLOR if player_name == MY_NAME else OPPONENT_COLOR)
-
-
-def build_hp_bar(hp, max_hp):
-    MAX_BARS = 20
+def build_hp_bar(hp, max_hp, width):
     percentage = hp / max_hp
-    bar_length = max(1, round(percentage * MAX_BARS))
-
+    bar_length = max(1, round(percentage * width))
     if percentage > 0.50:
         color = "green"
     elif percentage > 0.25:
         color = "yellow"
     else:
         color = "red"
-
-    return f"[{color}]{"█" * bar_length}{"░" * (MAX_BARS - bar_length)}[/{color}]"
+    return f"[{color}]{"█" * bar_length}{"░" * (width - bar_length)}[/{color}]"
 
 
 def build_log(history):
@@ -191,6 +165,34 @@ def build_choices(frame, team_names, picked, card_names, attack_names):
             text = f"  {text}"
         lines.append(text)
     return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
+
+
+def build_card(pokemon, color):
+    built = [pokemon['name'], f"{pokemon['hp']}/{pokemon['maxHp']}   E: {len(pokemon['energies'])}",
+             build_hp_bar(pokemon['hp'], pokemon['maxHp'], 16)]
+    return Panel("\n".join(built), width=20, height=6, border_style=color)
+
+
+def build_row(pokemon_list, color):
+    cards = []
+    for pokemon in pokemon_list:
+        cards.append(build_card(pokemon, color))
+    if len(cards) == 0:
+        return Align.center("Empty", vertical="middle", height=6)
+    return Align.center(Columns(cards))
+
+
+def build_field(frame, team_names, you_index, opponent_index):
+    opponent = frame['current']['players'][opponent_index]
+    you = frame['current']['players'][you_index]
+    board = [Align.center(
+        f"{team_names[opponent_index]} | Prizes: {len(opponent['prize'])}   Deck: {opponent['deckCount']}   Hand: {opponent['handCount']}"),
+        build_row(opponent['bench'], OPPONENT_COLOR),
+        build_row(opponent['active'], OPPONENT_COLOR),
+        build_row(you['active'], YOU_COLOR),
+        build_row(you['bench'], YOU_COLOR), Align.center(
+            f"{team_names[you_index]} | Prizes: {len(you['prize'])}   Deck: {you['deckCount']}   Hand: {you['handCount']}")]
+    return Panel(Group(*board), title="Board")
 
 
 def get_card_names(frame):
