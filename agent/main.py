@@ -28,6 +28,8 @@ WALLY = 1229
 MEGA_FROSLASS = 861
 DWEBBLE = 344
 BOSS_ORDERS = 1182
+STARYU = 1030
+MEGA_STARMIE = 1031
 WATER_ENERGY = 3
 
 
@@ -75,6 +77,14 @@ def estimate_damage(obs, me, opponent):
     return damage
 
 
+def searched_card(obs, me, option):
+    if option.area == AreaType.DECK:
+        return obs.select.deck[option.index]
+    if option.area == AreaType.DISCARD:
+        return me.discard[option.index]
+    return None
+
+
 def agent(obs_dict: dict) -> list[int]:
     """Implement Your Pokémon Trading Card Game Agent.
 
@@ -102,10 +112,34 @@ def agent(obs_dict: dict) -> list[int]:
     # Mega Froslass: 50 damage per card in the opponent's hand. Its other attack always does 150.
     RESENTFUL_REFRAIN = 1240
 
+    if crustle_seen and obs.select.context == SelectContext.TO_HAND:
+        owned = [card.id for card in me.active + me.bench + me.hand if card]
+        for i, option in enumerate(obs.select.option):
+            card = searched_card(obs, me, option)
+            if card and card.id in [STARYU, MEGA_STARMIE] and card.id not in owned:
+                return [i]
+
+    if not crustle_seen and obs.select.context == SelectContext.TO_HAND:
+        good = []
+        for i, option in enumerate(obs.select.option):
+            card = searched_card(obs, me, option)
+            if card and card.id not in [STARYU, MEGA_STARMIE]:
+                good.append(i)
+        if good:
+            return random.sample(good, min(len(good), obs.select.maxCount))
+
     # Going first wins more often with this deck, so always say yes.
     if obs.select.context == SelectContext.IS_FIRST:
         for i, option in enumerate(obs.select.option):
             if option.type == OptionType.YES:
+                return [i]
+
+    if facing_crustle and obs.select.context in [SelectContext.TO_ACTIVE, SelectContext.SWITCH]:
+        for i, option in enumerate(obs.select.option):
+            if option.playerIndex != obs.current.yourIndex:
+                continue
+            pokemon = me.bench[option.index]
+            if pokemon.id == MEGA_STARMIE and len(pokemon.energies) >= 2:
                 return [i]
 
     if facing_crustle and obs.select.context == SelectContext.TO_ACTIVE:
@@ -183,6 +217,21 @@ def agent(obs_dict: dict) -> list[int]:
             for i, option in enumerate(obs.select.option):
                 if option.type == OptionType.PLAY and me.hand[option.index].id == WALLY:
                     return [i]
+        # Mega Starmie's attack ignores Crustle's protection, so power it up when I see Crustle.
+        if crustle_seen:
+            for i, option in enumerate(obs.select.option):
+                if option.type != OptionType.ATTACH or me.hand[option.index].id != WATER_ENERGY:
+                    continue
+                target = me.bench[option.inPlayIndex] if option.inPlayArea == AreaType.BENCH else me.active[0]
+                if target.id in [STARYU, MEGA_STARMIE] and len(target.energies) < 3:
+                    return [i]
+
+        starmie_ready = any(p.id == MEGA_STARMIE and len(p.energies) >= 3 for p in me.bench)
+        if facing_crustle and starmie_ready and me.active[0].id != MEGA_STARMIE:
+            for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.RETREAT:
+                    return [i]
+                
         for move_type in MOVE_PRIORITY:
             matches = []
             for i, option in enumerate(obs.select.option):

@@ -24,6 +24,7 @@ setup is noted in the row.
 | Dec 29, 2026 | v16     | Never use a Stadium's Ability, such as the opponent's Surfing Beach. Setup change: also tested against v15 and the five new decks from the v15 replays, played by v15                                                                                                                                        | random; v15; Hangrui Jiao; realcdh; karthic Chockalingam S; boonies; Jules Evers (Crustle)                            | 1,000; 1,800; 900 each            | 99.3%; 49.3%; 78.4%; 75.0%; 90.8%; 90.7%; 10.0% (average 69.0%, v15 got 66.1%)                                                                       | Yes                                            | not uploaded separately (included in v17)                                                                                                                                                                                         | 25bb373 |
 | Dec 29, 2026 | v17     | Against Crustle decks, save Boss's Orders until Crustle is active, then pull in the opponent's lowest-HP benched Pokémon that isn't a Crustle. Setup change: also tested against v16, three Crustle decks and ten other real decks, all played by v15                                                        | random; v16; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Crustle (Jules Evers); ten other decks                 | 1,000; 2,000; 800 each; 340 each  | 99.5%; 49.3%; 67.8%; 77.7%; 9.4% (Crustle average 51.6%, v16 got 46.0%); other decks average 82.6% (v16 got 83.2%)                                   | Yes                                            | 600.0 (starting) on Dec 29, 2026, 12:08 PM ET, 2 minutes after upload; 486.1 on Dec 30, 2026, 10:04 AM ET (about 22h after upload); 484.9 on Dec 30, 2026, 12:24 PM ET; 464.5 on Dec 31, 2026, 12:14 PM ET                        | 39857bd |
 | Dec 30, 2026 | v18     | Only play Boss's Orders if it gets a more valuable knockout than the opponent's active Pokémon, and pull in the most valuable target. Setup change: also tested against v17, the 14 earlier real decks and five new ones from the v17 replays, all played by v17                                             | random; v17; 14 earlier real decks; five new real decks                                                               | 1,000; 4,000; 200 each; 500 each  | 98.6%; 50.4%; average 75.1% (v17 got 75.8%); average 77.4% (v17 got 74.6% over 250 each)                                                                | Yes, because the replays showed the mistake, not because of the local results | 515.9 on Dec 31, 2026, 12:14 PM ET (about 24h after upload)                                                                                                                                                                       | 605871b |
+| Dec 31, 2026 | v19     | Deck and rules for Crustle: 1 Water Energy and 1 Night Stretcher replaced with 1 Staryu and 1 Mega Starmie ex, whose attack ignores Crustle's protection. Against Crustle decks, power it up, switch to it, and search for it. Setup change: opponents used real decks, all played by v17, except v18, which used its own deck | random; v18; four Crustle decks; 15 other real decks                                                                  | 1,000; 4,000; 800 each; 350 each  | 99.4%; 47.5%; average 76.8% (v18 got 43.5% over 250 each); average 83.9% (v18 got 84.1% over 220 each)                                                  | Yes, for the Crustle gain                                                     | TBD                                                                                                                                                                                                                               | TBD     |
 
 ## Surprises
 
@@ -328,6 +329,17 @@ setup is noted in the row.
 - **Update, one day later:** v18 was at 515.9 and v17 at 464.5. That's my highest full-day rating and the first above 500,
   even though v18 only tied v17 in local games. A 51-point gap could still be partly luck.
 
+**v18 to v19 (Dec 31, 2026)**
+
+- **What we noticed:** Crustle beat me 0-2 in two of ten real matches. Mega Froslass ex can't damage it, so better rules
+  alone weren't enough.
+- **What we tried:** One Staryu and one Mega Starmie ex, whose Nebula Beam ignores Crustle's protection. I added rules to
+  power it up, switch to it and search for it, only when I see a Crustle deck.
+- **What happened:** 43.5% to 76.8% against four Crustle decks. It loses slightly to v18 head to head (47.5%), and the other
+  15 decks stayed about the same.
+- **What I learned:** Two cards mostly fixed a problem that my earlier rules couldn't. The rules still mattered: in testing,
+  the new deck alone only reached about 52%.
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing
@@ -353,12 +365,12 @@ setup is noted in the row.
   rule and the v12 Ogerpon Energy rule (my idea), and
   switched to the v13 deck, and wrote the v14 attack
   rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 and
-  v18 Boss's Orders rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  v18 Boss's Orders rules, and the v19 deck change and Starmie rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **I also wrote:** the terminal replay viewer (`viewer/watch.py`), using the Rich library.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v18 strategy ideas, replay analysis, the deck search and v10 deck list,
+  `train/random_agent.py`), most of the v1 to v19 strategy ideas, replay analysis, the deck search and v10 deck list,
   code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 
