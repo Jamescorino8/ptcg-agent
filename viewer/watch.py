@@ -11,13 +11,26 @@ from rich.console import Group
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
-from cg.api import all_attack
+from cg.api import all_attack, all_card_data
 
 REPLAY_PATH = ROOT / "replays" / "132385008.json"
 
 YOU_COLOR = "dodger_blue1"
 OPPONENT_COLOR = "dark_orange"
 MY_NAME = "James Corino"
+
+TYPE_SYMBOLS = {
+    0: "[white]○[/white]",
+    1: "[green]♣[/green]",
+    2: "[red]▲[/red]",
+    3: "[blue]*[/blue]",
+    4: "[yellow]✦[/yellow]",
+    5: "[magenta]◆[/magenta]",
+    7: "[grey50]●[/grey50]",
+    6: "[dark_goldenrod]▼[/dark_goldenrod]",
+    8: "[white]■[/white]",
+    9: "[gold1]★[/gold1]",
+}
 
 
 def main():
@@ -26,6 +39,7 @@ def main():
     history = []
     card_names = get_card_names(frames[0])
     attack_names = get_attack_names()
+    card_types = get_card_types()
     game = 1
     wins = [0, 0]
     with Live(screen=True) as live:
@@ -46,7 +60,7 @@ def main():
             else:
                 picked = []
             layout = build_board(frame, replay['info']['TeamNames'], history, wins, game, picked, card_names,
-                                 attack_names)
+                                 attack_names, card_types)
             live.update(layout)
             if game_over:
                 time.sleep(5)
@@ -79,7 +93,7 @@ def describe_frame(frame, team_names):
     return " | ".join(described)
 
 
-def build_board(frame, team_names, history, wins, game, picked, card_names, attack_names):
+def build_board(frame, team_names, history, wins, game, picked, card_names, attack_names, card_types):
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
     layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
@@ -95,7 +109,7 @@ def build_board(frame, team_names, history, wins, game, picked, card_names, atta
                 f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
     layout['log'].update(build_log(history))
     layout['choices'].update(build_choices(frame, team_names, picked, card_names, attack_names))
-    layout['right'].update(build_field(frame, team_names, you_index, opponent_index))
+    layout['right'].update(build_field(frame, team_names, you_index, opponent_index, card_types))
     return layout
 
 
@@ -167,30 +181,31 @@ def build_choices(frame, team_names, picked, card_names, attack_names):
     return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
 
 
-def build_card(pokemon, color):
+def build_card(pokemon, color, card_types):
+    symbol = TYPE_SYMBOLS.get(card_types[pokemon['id']], "")
     built = [pokemon['name'], f"{pokemon['hp']}/{pokemon['maxHp']}   E: {len(pokemon['energies'])}",
              build_hp_bar(pokemon['hp'], pokemon['maxHp'], 16)]
-    return Panel("\n".join(built), width=20, height=6, border_style=color)
+    return Panel("\n".join(built), width=20, height=6, border_style=color, title=symbol, title_align="left")
 
 
-def build_row(pokemon_list, color):
+def build_row(pokemon_list, color, card_types):
     cards = []
     for pokemon in pokemon_list:
-        cards.append(build_card(pokemon, color))
+        cards.append(build_card(pokemon, color, card_types))
     if len(cards) == 0:
         return Align.center("Empty", vertical="middle", height=6)
     return Align.center(Columns(cards))
 
 
-def build_field(frame, team_names, you_index, opponent_index):
+def build_field(frame, team_names, you_index, opponent_index, card_types):
     opponent = frame['current']['players'][opponent_index]
     you = frame['current']['players'][you_index]
     board = [Align.center(
         f"{team_names[opponent_index]} | Prizes: {len(opponent['prize'])}   Deck: {opponent['deckCount']}   Hand: {opponent['handCount']}"),
-        build_row(opponent['bench'], OPPONENT_COLOR),
-        build_row(opponent['active'], OPPONENT_COLOR),
-        build_row(you['active'], YOU_COLOR),
-        build_row(you['bench'], YOU_COLOR), Align.center(
+        build_row(opponent['bench'], OPPONENT_COLOR, card_types),
+        build_row(opponent['active'], OPPONENT_COLOR, card_types),
+        build_row(you['active'], YOU_COLOR, card_types),
+        build_row(you['bench'], YOU_COLOR, card_types), Align.center(
             f"{team_names[you_index]} | Prizes: {len(you['prize'])}   Deck: {you['deckCount']}   Hand: {you['handCount']}")]
     return Panel(Group(*board), title="Board")
 
@@ -224,6 +239,13 @@ def get_option_name(frame, option, card_names):
         return "Prize Card"
     card = places[option['area']][option['index']]
     return card_names[card['id']]
+
+
+def get_card_types():
+    types = {}
+    for card in all_card_data():
+        types[card.cardId] = card.energyType
+    return types
 
 
 if __name__ == "__main__":
