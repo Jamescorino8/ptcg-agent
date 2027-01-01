@@ -25,6 +25,7 @@ setup is noted in the row.
 | Dec 29, 2026 | v17     | Against Crustle decks, save Boss's Orders until Crustle is active, then pull in the opponent's lowest-HP benched Pokémon that isn't a Crustle. Setup change: also tested against v16, three Crustle decks and ten other real decks, all played by v15                                                        | random; v16; Crustle (OneOne213); Crustle (Devyanshi_Parihar); Crustle (Jules Evers); ten other decks                 | 1,000; 2,000; 800 each; 340 each  | 99.5%; 49.3%; 67.8%; 77.7%; 9.4% (Crustle average 51.6%, v16 got 46.0%); other decks average 82.6% (v16 got 83.2%)                                   | Yes                                            | 600.0 (starting) on Dec 29, 2026, 12:08 PM ET, 2 minutes after upload; 486.1 on Dec 30, 2026, 10:04 AM ET (about 22h after upload); 484.9 on Dec 30, 2026, 12:24 PM ET; 464.5 on Dec 31, 2026, 12:14 PM ET; stopped at 466.1 when v19 replaced it | 39857bd |
 | Dec 30, 2026 | v18     | Only play Boss's Orders if it gets a more valuable knockout than the opponent's active Pokémon, and pull in the most valuable target. Setup change: also tested against v17, the 14 earlier real decks and five new ones from the v17 replays, all played by v17                                             | random; v17; 14 earlier real decks; five new real decks                                                               | 1,000; 4,000; 200 each; 500 each  | 98.6%; 50.4%; average 75.1% (v17 got 75.8%); average 77.4% (v17 got 74.6% over 250 each)                                                                | Yes, because the replays showed the mistake, not because of the local results | 515.9 on Dec 31, 2026, 12:14 PM ET (about 24h after upload); 491.4 on Jan 1, 2027, 12:38 PM ET                                                                                                                                    | 605871b |
 | Dec 31, 2026 | v19     | Deck and rules for Crustle: 1 Water Energy and 1 Night Stretcher replaced with 1 Staryu and 1 Mega Starmie ex, whose attack ignores Crustle's protection. Against Crustle decks, power it up, switch to it, and search for it. Setup change: opponents used real decks, all played by v17, except v18, which used its own deck | random; v18; four Crustle decks; 15 other real decks                                                                  | 1,000; 4,000; 800 each; 350 each  | 99.4%; 47.5%; average 76.8% (v18 got 43.5% over 250 each); average 83.9% (v18 got 84.1% over 220 each)                                                  | Yes, for the Crustle gain                                                     | 506.3 on Jan 1, 2027, 12:38 PM ET (about a day after upload)                                                                                                                                                                      | e950633 |
+| Jan 1, 2027  | v20     | If Snorunt or Staryu is stuck as the active Pokémon, put Energy on a benched Mega Froslass ex and retreat into it. Setup change: also tested against v19, real decks played by v17, and only the games where Staryu starts as the active Pokémon                                                                               | random; v19; four Crustle decks; 15 other real decks; games that start with Staryu                                    | 1,000; 3,600; 300 each; 150 each; 4,309 | 98.9%; 51.8%; average 77.2% (v19 got 76.1%); average 83.2% (v19 got 83.5%); 81.2% (v19 got 79.8%)                                                       | Yes, mostly because a replay showed the mistake                               | TBD                                                                                                                                                                                                                               | TBD     |
 
 ## Surprises
 
@@ -348,6 +349,17 @@ setup is noted in the row.
 - **Update, one day later:** v19 was at 506.3 and v18 had dropped from 515.9 to 491.4. They're too close to call, and v18's
   24-point drop in a day shows how much the ratings move.
 
+**v19 to v20 (Jan 1, 2027)**
+
+- **What we noticed:** In a deciding game, Staryu attacked for 20 damage seven turns in a row while Mega Froslass ex waited
+  on the bench.
+- **What we tried:** When Snorunt or Staryu is stuck in front, my agent now powers up a benched Mega Froslass ex and retreats
+  into it.
+- **What happened:** A small gain: 51.8% against v19 over 3,600 games. In games that start with Staryu, 79.8% to 81.2%. Both
+  could be partly luck.
+- **What I learned:** Adding cards for one problem can cause another, because v19's Staryu created this one. I also got the
+  same "skip unless" logic wrong twice: flipping "A and B" gives "not A or not B".
+
 **Big picture so far**
 
 - Beating yourself isn't the same as beating other people. Local tests are good for catching bugs and comparing
@@ -373,12 +385,12 @@ setup is noted in the row.
   rule and the v12 Ogerpon Energy rule (my idea), and
   switched to the v13 deck, and wrote the v14 attack
   rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 and
-  v18 Boss's Orders rules, and the v19 deck change and Starmie rules. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
+  v18 Boss's Orders rules, the v19 deck change and Starmie rules, and the v20 retreat rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
 - **I also wrote:** the terminal replay viewer (`viewer/watch.py`), using the Rich library.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
-  `train/random_agent.py`), most of the v1 to v19 strategy ideas, replay analysis, the deck search and v10 deck list,
+  `train/random_agent.py`), most of the v1 to v20 strategy ideas, replay analysis, the deck search and v10 deck list,
   code outlines, hints and debugging for v2 to v4 and v7 to v9, the practice decks, the version vs
   version tests, code review, code comments, README updates, and this file.
 

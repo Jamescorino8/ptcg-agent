@@ -85,6 +85,7 @@ Full log of every tested change and Kaggle rating: [RESULTS.md](RESULTS.md).
 | v17     | Save Boss's Orders for when Crustle is in front                                    | 99.5% (Crustle decks: 51.6% average, up from 46.0%)      |
 | v18     | Only use Boss's Orders to get a better knockout                                    | 98.6% (and 50.4% vs v17 over 4,000 games)                |
 | v19     | Add Mega Starmie ex to beat Crustle                                                | 99.4% (Crustle decks: 76.8% average, up from 43.5%)      |
+| v20     | Retreat a stuck Snorunt or Staryu into Mega Froslass ex                            | 98.9% (and 51.8% vs v19 over 3,600 games)                |
 
 - [x] Baseline: Kaggle's sample random agent with the sample Mega Abomasnow ex Water deck
 - [x] Rules-based main-turn move priorities

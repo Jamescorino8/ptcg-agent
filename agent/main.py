@@ -25,6 +25,7 @@ KYOGRE = 721
 MEGA_ABOMASNOW = 723
 OGERPON = 96
 WALLY = 1229
+SNORUNT = 860
 MEGA_FROSLASS = 861
 DWEBBLE = 344
 BOSS_ORDERS = 1182
@@ -147,9 +148,11 @@ def agent(obs_dict: dict) -> list[int]:
             if me.bench[option.index].id == KYOGRE:
                 return [i]
 
-    # After a knockout, bring in the Pokémon with the most Energy (3 is enough to attack).
+    choosing_mine = bool(obs.select.option and obs.select.option[0].playerIndex == obs.current.yourIndex)
+
+    # After a knockout or a retreat, bring in the Pokémon with the most Energy (3 is enough to attack).
     # HP breaks ties.
-    if obs.select.context == SelectContext.TO_ACTIVE:
+    if obs.select.context in [SelectContext.TO_ACTIVE, SelectContext.SWITCH] and choosing_mine:
         best = 0
         best_score = -1
         for i, option in enumerate(obs.select.option):
@@ -231,7 +234,26 @@ def agent(obs_dict: dict) -> list[int]:
             for i, option in enumerate(obs.select.option):
                 if option.type == OptionType.RETREAT:
                     return [i]
-                
+
+        # A stuck Snorunt or Staryu does almost no damage, so power up benched Froslass and swap it in.
+        active = me.active[0]
+        can_evolve = any(
+            option.type == OptionType.EVOLVE and option.inPlayArea == AreaType.ACTIVE for option in obs.select.option)
+        froslass_ready = any(p.id == MEGA_FROSLASS and len(p.energies) >= 1 for p in me.bench)
+        if active.id in (SNORUNT, STARYU) and not can_evolve and not facing_crustle:
+            if froslass_ready:
+                for i, option in enumerate(obs.select.option):
+                    if option.type == OptionType.RETREAT:
+                        return [i]
+            elif len(active.energies) >= 1:
+                for i, option in enumerate(obs.select.option):
+                    if not option.type == OptionType.ATTACH or not me.hand[option.index].id == WATER_ENERGY:
+                        continue
+                    elif not option.inPlayArea == AreaType.BENCH:
+                        continue
+                    if me.bench[option.inPlayIndex].id == MEGA_FROSLASS:
+                        return [i]
+
         for move_type in MOVE_PRIORITY:
             matches = []
             for i, option in enumerate(obs.select.option):
