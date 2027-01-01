@@ -32,6 +32,17 @@ TYPE_SYMBOLS = {
     9: "[gold1]★[/gold1]",
 }
 
+ENERGY_NAMES = {
+    "{G}": "Grass",
+    "{R}": "Fire",
+    "{W}": "Water",
+    "{L}": "Lightning",
+    "{P}": "Psychic",
+    "{F}": "Fighting",
+    "{D}": "Dark",
+    "{M}": "Metal",
+}
+
 
 def main():
     replay = load_file(REPLAY_PATH)
@@ -164,9 +175,9 @@ def build_choices(frame, team_names, picked, card_names, attack_names):
     for n, option in enumerate(frame['select']['option']):
         text = option['type']
         if text == 'Play':
-            text += f" {hand[option['index']]['name']}"
+            text += f" {card_names[hand[option['index']]['id']]}"
         elif text == 'Attach':
-            text += f" {hand[option['index']]['name']}"
+            text += f" {card_names[hand[option['index']]['id']]}"
         elif text == 'Attack':
             text += f" {attack_names[option['attackId']]}"
         elif text == 'Card':
@@ -200,21 +211,31 @@ def build_row(pokemon_list, color, card_types):
 def build_field(frame, team_names, you_index, opponent_index, card_types):
     opponent = frame['current']['players'][opponent_index]
     you = frame['current']['players'][you_index]
+    stadium = frame['current']['stadium']
+
     board = [Align.center(
         f"{team_names[opponent_index]} | Prizes: {len(opponent['prize'])}   Deck: {opponent['deckCount']}   Hand: {opponent['handCount']}"),
         build_row(opponent['bench'], OPPONENT_COLOR, card_types),
         build_row(opponent['active'], OPPONENT_COLOR, card_types),
+        Align.center(f"Stadium: {stadium[0]['name'] if stadium else 'None'}"),
         build_row(you['active'], YOU_COLOR, card_types),
         build_row(you['bench'], YOU_COLOR, card_types), Align.center(
             f"{team_names[you_index]} | Prizes: {len(you['prize'])}   Deck: {you['deckCount']}   Hand: {you['handCount']}")]
     return Panel(Group(*board), title="Board")
 
 
+def simplify_name(name):
+    name = name.replace("Basic ", "")
+    for symbol, word in ENERGY_NAMES.items():
+        name = name.replace(symbol, word)
+    return name
+
+
 def get_card_names(frame):
     names = {}
     for player in frame['current']['players']:
         for card in player['deck']:
-            names[card['id']] = card['name']
+            names[card['id']] = simplify_name(card['name'])
     return names
 
 
