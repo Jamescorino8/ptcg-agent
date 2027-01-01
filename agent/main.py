@@ -23,12 +23,14 @@ HAMMER_LANCHE = 1046  # attack ID: Mega Abomasnow ex's strongest attack on avera
 CRUSTLE = 345
 KYOGRE = 721
 MEGA_ABOMASNOW = 723
+ALAKAZAM_LINE = (741, 742, 743)
 OGERPON = 96
 WALLY = 1229
 SNORUNT = 860
 MEGA_FROSLASS = 861
 DWEBBLE = 344
 BOSS_ORDERS = 1182
+XEROSIC = 1197
 STARYU = 1030
 MEGA_STARMIE = 1031
 WATER_ENERGY = 3
@@ -109,6 +111,7 @@ def agent(obs_dict: dict) -> list[int]:
     # power it up, bring it in after a knockout, and never attack with Mega Abomasnow.
     facing_crustle = any(p and p.id == CRUSTLE for p in opponent.active)
     crustle_seen = any(p and p.id in (CRUSTLE, DWEBBLE) for p in opponent.active + opponent.bench)
+    alakazam_seen = any(p and p.id in ALAKAZAM_LINE for p in opponent.active + opponent.bench + opponent.discard)
 
     # Mega Froslass: 50 damage per card in the opponent's hand. Its other attack always does 150.
     RESENTFUL_REFRAIN = 1240
@@ -200,6 +203,11 @@ def agent(obs_dict: dict) -> list[int]:
     # Other move types: take the first option.
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
+        # Alakazam does 20 damage per card in its owner's hand, so make them discard down to 3.
+        if alakazam_seen and opponent.handCount >= 10:
+            for i, option in enumerate(obs.select.option):
+                if option.type == OptionType.PLAY and me.hand[option.index].id == XEROSIC:
+                    return [i]
         # Crustle is in front: play Boss's Orders if there's something else to pull in.
         if facing_crustle and any(p and p.id != CRUSTLE for p in opponent.bench):
             for i, option in enumerate(obs.select.option):
@@ -257,6 +265,9 @@ def agent(obs_dict: dict) -> list[int]:
         for move_type in MOVE_PRIORITY:
             matches = []
             for i, option in enumerate(obs.select.option):
+                # Save Xerosic's Machinations for the Alakazam rule above.
+                if option.type == OptionType.PLAY and me.hand[option.index].id == XEROSIC:
+                    continue
                 if option.type == OptionType.PLAY and me.hand[option.index].id == WALLY:
                     continue
                 # Skip Stadium Abilities. The opponent's Surfing Beach swapped out my powered Pokémon.
