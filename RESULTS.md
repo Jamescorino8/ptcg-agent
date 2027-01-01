@@ -402,7 +402,8 @@ setup is noted in the row.
   rule (including working out the cutoff), the v15 Wally's Compassion rules, the v16 Stadium rule, and the v17 and
   v18 Boss's Orders rules, the v19 deck change and Starmie rules, the v20 retreat rule, and the v21 deck change and Xerosic rule. I also reviewed the Kaggle losses that led to v5 through v8, and listed the opponents that
   led to v9, and downloaded the replays that led to v11.
-- **I also wrote:** the terminal replay viewer (`viewer/watch.py`), using the Rich library.
+- **I also wrote:** the terminal replay viewer (`viewer/watch.py`), using the Rich library. Claude did the color and style
+  pass.
 - **wdz1314520 (Kaggle) built:** the Mega Froslass ex deck used in v13, taken from the replay of our match.
 - **AI (Claude) helped with:** `build.sh`, the rest of the v1 loop, the evaluation scripts (`train/evaluate.py`,
   `train/random_agent.py`), most of the v1 to v21 strategy ideas, replay analysis, the deck search and v10 deck list,

@@ -2,12 +2,14 @@ import sys
 import json
 import time
 from pathlib import Path
+from rich import box
 from rich.layout import Layout
 from rich.panel import Panel
 from rich.live import Live
 from rich.align import Align
 from rich.columns import Columns
 from rich.console import Group
+from rich.rule import Rule
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
@@ -19,17 +21,25 @@ YOU_COLOR = "dodger_blue1"
 OPPONENT_COLOR = "dark_orange"
 MY_NAME = "James Corino"
 
+# Bright colors are for the two players. Everything else fades back.
+DIM = "grey50"  # labels and choices that weren't picked
+LINE = "grey30"  # borders
+CARD_WIDTH = 22
+SMALL_CARD_WIDTHS = {4: 16, 5: 13}  # bench size: card width, so a full bench still fits on one row
+TOTAL_PRIZES = 6
+
+# Type number: (symbol, color)
 TYPE_SYMBOLS = {
-    0: "[white]○[/white]",
-    1: "[green]♣[/green]",
-    2: "[red]▲[/red]",
-    3: "[blue]*[/blue]",
-    4: "[yellow]✦[/yellow]",
-    5: "[magenta]◆[/magenta]",
-    7: "[grey50]●[/grey50]",
-    6: "[dark_goldenrod]▼[/dark_goldenrod]",
-    8: "[white]■[/white]",
-    9: "[gold1]★[/gold1]",
+    0: ("○", "white"),  # Colorless
+    1: ("♣", "green3"),  # Grass
+    2: ("▲", "red1"),  # Fire
+    3: ("✱", "deep_sky_blue1"),  # Water
+    4: ("✦", "yellow1"),  # Lightning
+    5: ("◆", "magenta"),  # Psychic
+    6: ("▼", "dark_goldenrod"),  # Fighting
+    7: ("●", "grey50"),  # Dark
+    8: ("■", "grey74"),  # Metal
+    9: ("★", "gold1"),  # Dragon
 }
 
 ENERGY_NAMES = {
@@ -58,7 +68,8 @@ def main():
             game_over = False
             big_moment = False
             for log in frame['logs']:
-                line = describe_log(log, replay['info']['TeamNames'], card_names, attack_names, game)
+                line = describe_log(log, replay['info']['TeamNames'], card_names, attack_names, game,
+                                    frame['current']['turn'])
                 if line is not None:
                     history.append(line)
                 if log['type'] == 'Result':
@@ -108,52 +119,71 @@ def build_board(frame, team_names, history, wins, game, picked, card_names, atta
     layout = Layout()
     layout.split_column(Layout(name='header', size=3), Layout(name='body'))
     layout['body'].split_row(Layout(name='left'), Layout(name='right', ratio=2))
-    layout['left'].split_column(Layout(name='log'), Layout(name='choices'))
+    layout['left'].split_column(Layout(name='log', ratio=3), Layout(name='choices', ratio=2))
 
     you_index = team_names.index(MY_NAME)
     opponent_index = 0 if you_index == 1 else 1
     colors = [YOU_COLOR if 0 == you_index else OPPONENT_COLOR, YOU_COLOR if 1 == you_index else OPPONENT_COLOR]
 
-    layout['header'].update(
-        Panel(
-            Align.center(
-                f"[{colors[0]}]{team_names[0]} {wins[0]}[/{colors[0]}] - [{colors[1]}]{wins[1]} {team_names[1]}[/{colors[1]}] | Game {game}, Turn {frame['current']['turn']}")))
+    score = (f"[bold {colors[0]}]{team_names[0]}[/]  [bold white]{wins[0]} - {wins[1]}[/]  "
+             f"[bold {colors[1]}]{team_names[1]}[/]")
+    when = f"[{DIM}]game {game}  turn {frame['current']['turn']}[/]"
+    layout['header'].update(Panel(Align.center(f"{score}   {when}"), border_style=LINE))
     layout['log'].update(build_log(history))
     layout['choices'].update(build_choices(frame, team_names, picked, card_names, attack_names))
     layout['right'].update(build_field(frame, team_names, you_index, opponent_index, card_types))
     return layout
 
 
-def build_hp_bar(hp, max_hp, width):
+def hp_color(hp, max_hp):
     percentage = hp / max_hp
-    bar_length = max(1, round(percentage * width))
     if percentage > 0.50:
-        color = "green"
+        return "green3"
     elif percentage > 0.25:
-        color = "yellow"
-    else:
-        color = "red"
-    return f"[{color}]{"█" * bar_length}{"░" * (width - bar_length)}[/{color}]"
+        return "yellow1"
+    return "red1"
+
+
+def build_hp_bar(hp, max_hp, width):
+    bar_length = max(1, round(hp / max_hp * width))
+    filled = "█" * bar_length
+    empty = "█" * (width - bar_length)
+    return f"[{hp_color(hp, max_hp)}]{filled}[/][grey23]{empty}[/]"
+
+
+def build_energy_dots(energies, width):
+    if not energies:
+        return f"[{DIM}]no energy[/]"
+    dots = []
+    for energy in energies[:(width + 1) // 2]:  # each dot takes 2 spaces
+        color = TYPE_SYMBOLS.get(energy, ("●", "white"))[1]
+        dots.append(f"[{color}]●[/]")
+    return " ".join(dots)
 
 
 def build_log(history):
-    return Panel("\n".join(history[::-1]), title="Log")
+    return Panel("\n".join(history[::-1]), title=f"[{DIM}]log[/]", title_align="left", border_style=LINE)
 
 
-def describe_log(log, team_names, card_names, attack_names, game):
+def describe_log(log, team_names, card_names, attack_names, game, turn):
     log_type = log['type']
+    if log_type == "TurnStart":
+        return f"[{DIM}]── turn {turn} ──[/]"
+
     you_index = team_names.index(MY_NAME)
     if log_type == "Result":
         who = log['result']
     else:
         who = log['playerIndex']
     color = YOU_COLOR if who == you_index else OPPONENT_COLOR
-    marker = f"[{color}]▶[/{color}]"
+    marker = f"[{color}]▶[/]"
 
     if log_type == "Attack":
-        described = f"{marker} {card_names[log['cardId']]}: {attack_names[log['attackId']]}"
+        # The color already shows who attacked, so only the attack's name is needed.
+        described = f"[bold {color}]▶ {attack_names[log['attackId']]}[/]"
     elif log_type == "HpChange":
-        described = f"{marker} {card_names[log['cardId']]} {log['value']}"
+        change_color = "red1" if log['value'] < 0 else "green3"
+        described = f"  {card_names[log['cardId']]} [bold {change_color}]{log['value']:+}[/]"
     elif log_type == "Play":
         described = f"{marker} {card_names[log['cardId']]}"
     elif log_type == "Attach":
@@ -161,7 +191,7 @@ def describe_log(log, team_names, card_names, attack_names, game):
     elif log_type == "Evolve":
         described = f"{marker} {card_names[log['cardIdTarget']]} → {card_names[log['cardId']]}"
     elif log_type == "Result":
-        described = f"{marker} Game {game}: {team_names[log['result']]} Wins!"
+        described = f"[bold gold1]★ {team_names[log['result']]} wins game {game}[/]"
     else:
         described = None
     return described
@@ -185,47 +215,67 @@ def build_choices(frame, team_names, picked, card_names, attack_names):
         elif text == 'End':
             text += " turn"
         if n in picked:
-            text = f"> {text}"
+            text = f"[bold white]▶ {text}[/]"
         else:
-            text = f"  {text}"
+            text = f"[{DIM}]  {text}[/]"
         lines.append(text)
-    return Panel("\n".join(lines), title=f'Choices: {team_names[who]}')
+    color = YOU_COLOR if team_names[who] == MY_NAME else OPPONENT_COLOR
+    return Panel("\n".join(lines), title=f"[{color}]{team_names[who]}[/] [{DIM}]is choosing[/]", title_align="left",
+                 border_style=LINE)
 
 
-def build_card(pokemon, color, card_types):
-    symbol = TYPE_SYMBOLS.get(card_types[pokemon['id']], "")
-    built = [pokemon['name'], f"{pokemon['hp']}/{pokemon['maxHp']}   E: {len(pokemon['energies'])}",
-             build_hp_bar(pokemon['hp'], pokemon['maxHp'], 16)]
-    return Panel("\n".join(built), width=20, height=6, border_style=color, title=symbol, title_align="left")
+def build_card(pokemon, color, card_types, active, width):
+    inside = width - 4  # the space inside the border and padding
+    symbol, symbol_color = TYPE_SYMBOLS.get(card_types[pokemon['id']], ("", "white"))
+    hp, max_hp = pokemon['hp'], pokemon['maxHp']
+    name = simplify_name(pokemon['name'])[:inside]  # a longer name would wrap and push the dots off
+    built = [
+        f"[bold]{name}[/]",
+        f"[{hp_color(hp, max_hp)}]{hp}[/][{DIM}]/{max_hp}[/]",
+        build_hp_bar(hp, max_hp, inside),
+        build_energy_dots(pokemon['energies'], inside),
+    ]
+    return Panel("\n".join(built), width=width, height=6, title=f"[{symbol_color}]{symbol}[/]", title_align="left",
+                 border_style=color if active else LINE, box=box.HEAVY if active else box.ROUNDED)
 
 
-def build_row(pokemon_list, color, card_types):
+def build_row(pokemon_list, color, card_types, active=False):
+    width = SMALL_CARD_WIDTHS.get(len(pokemon_list), CARD_WIDTH)
     cards = []
     for pokemon in pokemon_list:
-        cards.append(build_card(pokemon, color, card_types))
+        cards.append(build_card(pokemon, color, card_types, active, width))
     if len(cards) == 0:
-        return Align.center("Empty", vertical="middle", height=6)
+        return Align.center(f"[{DIM}]empty[/]", vertical="middle", height=6)
     return Align.center(Columns(cards))
+
+
+def build_info(player, player_name, color, turn):
+    left = len(player['prize']) if turn > 0 else TOTAL_PRIZES  # prizes aren't dealt until turn 1
+    prizes = f"[gold1]{'◆' * (TOTAL_PRIZES - left)}[/][grey37]{'◇' * left}[/]"  # gold = prizes taken
+    counts = f"[{DIM}]deck {player['deckCount']}  hand {player['handCount']}[/]"
+    return Align.center(f"[bold {color}]{player_name}[/]   {prizes}   {counts}")
 
 
 def build_field(frame, team_names, you_index, opponent_index, card_types):
     opponent = frame['current']['players'][opponent_index]
     you = frame['current']['players'][you_index]
     stadium = frame['current']['stadium']
+    stadium_name = stadium[0]['name'] if stadium else "no stadium"
 
-    board = [Align.center(
-        f"{team_names[opponent_index]} | Prizes: {len(opponent['prize'])}   Deck: {opponent['deckCount']}   Hand: {opponent['handCount']}"),
+    board = [
+        build_info(opponent, team_names[opponent_index], OPPONENT_COLOR, frame['current']['turn']),
         build_row(opponent['bench'], OPPONENT_COLOR, card_types),
-        build_row(opponent['active'], OPPONENT_COLOR, card_types),
-        Align.center(f"Stadium: {stadium[0]['name'] if stadium else 'None'}"),
-        build_row(you['active'], YOU_COLOR, card_types),
-        build_row(you['bench'], YOU_COLOR, card_types), Align.center(
-            f"{team_names[you_index]} | Prizes: {len(you['prize'])}   Deck: {you['deckCount']}   Hand: {you['handCount']}")]
-    return Panel(Group(*board), title="Board")
+        build_row(opponent['active'], OPPONENT_COLOR, card_types, active=True),
+        Rule(f"[{DIM}]{stadium_name}[/]", style=LINE),
+        build_row(you['active'], YOU_COLOR, card_types, active=True),
+        build_row(you['bench'], YOU_COLOR, card_types),
+        build_info(you, team_names[you_index], YOU_COLOR, frame['current']['turn']),
+    ]
+    return Panel(Group(*board), border_style=LINE)
 
 
 def simplify_name(name):
-    name = name.replace("Basic ", "")
+    name = name.replace("Basic ", "").replace("Teal Mask ", "")
     for symbol, word in ENERGY_NAMES.items():
         name = name.replace(symbol, word)
     return name
