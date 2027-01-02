@@ -3,7 +3,8 @@ import time
 
 import watch
 from rich.console import Console
-from watch import ROOT, build_board, get_card_names, get_attack_names, get_card_types
+from rich.columns import Columns
+from watch import ROOT, build_board, describe_option, get_card_names, get_attack_names, get_card_types
 from cg.game import battle_start, battle_select, battle_finish, visualize_data
 import main as my_agent
 
@@ -27,12 +28,26 @@ def main():
 
     while obs['current']['result'] == -1:
         frames = json.loads(visualize_data())
+        current_frame = frames[-1]
         card_names = get_card_names(frames[0])
-        board = build_board(frames[-1], TEAM_NAMES, [], [0, 0], 1, [], card_names, attack_names, card_types)
-        console.clear()
-        console.print(board, height=33)
-        time.sleep(0.3)
-        obs = battle_select(my_agent.agent(obs))
+        board = build_board(current_frame, TEAM_NAMES, [], [0, 0], 1, [], card_names, attack_names, card_types)
+        if obs['current']['yourIndex'] == 0:
+            console.clear()
+            console.print(board, height=33)
+            choice = ask_player(console, current_frame, card_names, attack_names)
+        else:
+            choice = my_agent.agent(obs)
+        obs = battle_select(choice)
+    battle_finish()
+
+
+def ask_player(console, frame, card_names, attack_names):
+    lines = []
+    for number, option in enumerate(frame['select']['option'], 1):
+        lines.append(f"[bold]{number}[/] {describe_option(frame, option, card_names, attack_names)}")
+    console.print(Columns(lines, padding=(0, 3), column_first=True))
+    answer = input("Your move: ")
+    return [int(answer) - 1]
 
 
 if __name__ == "__main__":

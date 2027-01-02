@@ -199,29 +199,37 @@ def describe_log(log, team_names, card_names, attack_names, game, turn):
 
 def build_choices(frame, team_names, picked, card_names, attack_names):
     who = frame['current']['yourIndex']
-    hand = frame['current']['players'][who]['hand']
-
     lines = []
     for n, option in enumerate(frame['select']['option']):
-        text = option['type']
-        if text == 'Play':
-            text += f" {card_names[hand[option['index']]['id']]}"
-        elif text == 'Attach':
-            text += f" {card_names[hand[option['index']]['id']]}"
-        elif text == 'Attack':
-            text += f" {attack_names[option['attackId']]}"
-        elif text == 'Card':
-            text = get_option_name(frame, option, card_names)
-        elif text == 'End':
-            text += " turn"
+        text = describe_option(frame, option, card_names, attack_names)
         if n in picked:
             text = f"[bold white]▶ {text}[/]"
         else:
             text = f"[{DIM}]  {text}[/]"
         lines.append(text)
     color = YOU_COLOR if team_names[who] == MY_NAME else OPPONENT_COLOR
-    return Panel("\n".join(lines), title=f"[{color}]{team_names[who]}[/] [{DIM}]is choosing[/]", title_align="left",
+    return Panel("\n".join(lines),
+                 title=f"[{color}]{team_names[who]}[/] [{DIM}]is choosing[/]",
+                 title_align="left",
                  border_style=LINE)
+
+
+def describe_option(frame, option, card_names, attack_names):
+    who = frame['current']['yourIndex']
+    hand = frame['current']['players'][who]['hand']
+    text = option['type']
+
+    if text == 'Play':
+        text += f" {card_names[hand[option['index']]['id']]}"
+    elif text == 'Attach':
+        text += f" {card_names[hand[option['index']]['id']]}"
+    elif text == 'Attack':
+        text += f" {attack_names[option['attackId']]}"
+    elif text == 'Card':
+        text = get_option_name(frame, option, card_names)
+    elif text == 'End':
+        text += " turn"
+    return text
 
 
 def build_card(pokemon, color, card_types, active, width):
