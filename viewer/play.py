@@ -1,16 +1,15 @@
 import json
-import time
 
 import watch
 from rich.console import Console
 from rich.columns import Columns
-from watch import ROOT, build_board, describe_option, get_card_names, get_attack_names, get_card_types
+from watch import ROOT, build_board, describe_option, describe_log, get_card_names, get_attack_names, get_card_types
 from cg.game import battle_start, battle_select, battle_finish, visualize_data
 import main as my_agent
 
 DECK_PATH = ROOT / "agent" / "deck.csv"
 
-TEAM_NAMES = ["You", "James' AI"]
+TEAM_NAMES = ["James", "PTCG-AGENT"]
 watch.MY_NAME = TEAM_NAMES[0]
 
 
@@ -25,11 +24,19 @@ def main():
     attack_names = get_attack_names()
     card_types = get_card_types()
     console = Console()
+    history = []
+    seen = 0
     while obs['current']['result'] == -1:
         frames = json.loads(visualize_data())
         current_frame = frames[-1]
         card_names = get_card_names(frames[0])
-        board = build_board(current_frame, TEAM_NAMES, [], [0, 0], 1, [], card_names, attack_names, card_types)
+        for new_frame in frames[seen:]:
+            for log in new_frame['logs']:
+                line = describe_log(log, TEAM_NAMES, card_names, attack_names, 1, new_frame['current']['turn'])
+                if line is not None:
+                    history.append(line)
+        seen = len(frames)
+        board = build_board(current_frame, TEAM_NAMES, history, [0, 0], 1, [], card_names, attack_names, card_types)
         if obs['current']['yourIndex'] == 0:
             console.clear()
             console.print(board, height=33)
@@ -38,12 +45,18 @@ def main():
             choice = my_agent.agent(obs)
         obs = battle_select(choice)
     battle_finish()
+    result = obs['current']['result']
+    if result == 2:
+        print("Draw!")
+    else:
+        print(f"{TEAM_NAMES[result]} won!")
 
 
 def ask_player(console, frame, card_names, attack_names):
     select = frame['select']
     low, high = select['minCount'], select['maxCount']
-    print(f"{select['context']}: pick {low} to {high}")
+    amount = str(low) if low == high else f"{low} to {high}"
+    print(f"Pick {amount}, all on one line with spaces, like: 1 2 3")
     lines = []
     for number, option in enumerate(frame['select']['option'], 1):
         lines.append(f"[bold]{number}[/] {describe_option(frame, option, card_names, attack_names)}")
