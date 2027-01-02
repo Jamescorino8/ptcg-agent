@@ -204,7 +204,7 @@ def agent(obs_dict: dict) -> list[int]:
     # If none match (e.g. only DISCARD is offered), fall through to random.
     if obs.select.type == SelectType.MAIN:
         # Alakazam does 20 damage per card in its owner's hand, so make them discard down to 3.
-        if alakazam_seen and opponent.handCount >= 10:
+        if alakazam_seen and opponent.handCount >= 8:
             for i, option in enumerate(obs.select.option):
                 if option.type == OptionType.PLAY and me.hand[option.index].id == XEROSIC:
                     return [i]
