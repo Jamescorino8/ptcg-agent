@@ -50,11 +50,47 @@ player had. I built it with [Rich](https://github.com/Textualize/rich) to see wh
 ## In progress
 
 - [ ] Final submission (January 8, 2027)
-- [ ] Setup and run instructions
 - [ ] `play.py`: show which Pokémon each Energy or evolution is for
 
-The simulator isn't in this repo because its license doesn't allow sharing it publicly. It comes with the competition
-data on Kaggle, and everything here needs it to run.
+## Setup
+
+You'll need Python 3.12 or newer and a Kaggle account.
+
+**1. Install**
+
+```bash
+git clone https://github.com/jamescorino8/pokemon-tcg-agent.git
+cd pokemon-tcg-agent
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**2. Get the simulator**
+
+It isn't in this repo because its license doesn't allow sharing it publicly, and everything here needs it to run. Join the
+[competition](https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground), download its
+data, and unzip it into `data/`. Then copy the simulator into `agent/`:
+
+```bash
+cp -r data/sample_submission/sample_submission/sample_submission/cg agent/cg
+```
+
+Simulator docs: https://matsuoinstitute.github.io/cabt/
+
+## Run
+
+```bash
+python viewer/play.py            # play against the agent
+python viewer/watch.py           # watch a replay
+python train/evaluate.py         # 1,000 games against random moves
+bash build.sh                    # package the agent for Kaggle
+```
+
+The viewer and the game need a terminal at least 110 columns wide and 40 rows tall.
+
+To watch a replay, download one from Kaggle into `replays/`, then set `REPLAY_PATH` and `MY_NAME` at the top of
+`viewer/watch.py`.
 
 ## Project structure
 
